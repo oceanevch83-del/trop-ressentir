@@ -1,6 +1,7 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
 import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal, ScrollText } from '../components/editorial';
-import { Portraits, ProtectCompare } from '../interactives/Portraits';
+import { Portraits } from '../interactives/Portraits';
+import { ProtectSlider, Timeline } from '../interactives/Explore';
 import { P } from '../data/passages';
 
 export default function Chapter6() {
@@ -14,6 +15,10 @@ export default function Chapter6() {
           <p>Deux siècles et demi plus tard, la question demeure : la sensibilité est-elle un fardeau — ou autre chose ?</p>
         </Reveal>
       </div>
+
+      <section className="wrap interactive-wrap">
+        <Timeline />
+      </section>
 
       <Block className="measure-center">
         <Reveal><p className="kicker section-kicker">La sensibilité contre l'endurcissement</p></Reveal>
@@ -46,7 +51,7 @@ export default function Chapter6() {
       <ScrollText kicker="Se protéger" text={P.A32.text} art="courbet" tall={2} />
 
       <section className="wrap interactive-wrap">
-        <ProtectCompare />
+        <ProtectSlider />
       </section>
 
       <section className="wrap interactive-wrap">

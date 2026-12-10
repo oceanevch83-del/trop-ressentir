@@ -33,19 +33,19 @@ npm run preview
 | Profondeur | Chapitre | Interaction |
 |---|---|---|
 | — | Intro + Prologue | Plonger avec ou sans le son ; « Qu'est-ce que vous ressentez ? » (l'humeur teinte la lumière de l'océan) |
-| 0 m — Le rivage | 1. Apprendre à s'endurcir | Les mots qui restent : cartes qui se retournent |
+| 0 m — Le rivage | 1. Apprendre à s'endurcir | Les mots qui restent (cartes qui se retournent) ; Retenir (rester appuyé) |
 | 12 m — La surface | 2. La surface : voir sans regarder | Le scroll de l'indifférence |
 | 200 m — Zone crépusculaire | 3. Plonger dans l'hypersensibilité | Quatre cartes des dimensions ; Sous la surface, avec battements de cœur (ni test, ni diagnostic) |
 | 1 000 m — Les courants | 4. Ressentir les autres | Les ondes de l'empathie |
 | 2 500 m — Zone abyssale | 5. De l'émotion à l'action | Percevoir → Ressentir → Comprendre → Agir, avec une émotion qui avance seule |
-| 4 000 m — Le fond calme | 6. Un monde qui nous pousse à nous endurcir | Se protéger ≠ devenir indifférent ; portraits |
+| 4 000 m — Le fond calme | 6. Un monde qui nous pousse à nous endurcir | Frise à faire glisser ; curseur « se protéger ↔ devenir indifférent » ; portraits |
 | La remontée | 7. Remonter à la surface (épilogue) | Et maintenant ? Laisser un mot qui remonte comme une bulle |
 
 Outils permanents (barre du haut) : carte de l'océan intérieur, bibliothèque, son, réglages (animations réduites, taille du texte, volume). Jauge de profondeur sur le côté, navigation précédent/suivant en fin de chapitre.
 
-En mouvement partout : textes qui montent mot à mot ou s'allument au fil du scroll, bandeaux d'émotions, images révélées en volet, compteur de profondeur, particules qui s'écartent du pointeur et filent quand on descend, ronds dans l'eau au clic.
+En mouvement partout : textes qui montent mot à mot ou s'allument au fil du scroll, bandeaux d'émotions, images révélées en volet et explorables en plein écran (zoom, déplacement), compteur de profondeur, particules qui s'écartent du pointeur et filent quand on descend, ronds dans l'eau au clic.
 
-**Son** : entièrement composé dans le navigateur (Web Audio) — houle, nappe qui change d'accord à chaque chapitre, rumeur d'écrans (ch. 2), cœur (ch. 3), chants lointains dans les profondeurs, sons des cartes et des bulles. Il démarre seulement si l'on choisit « Plonger dans l'expérience ». Sur iPhone, l'interrupteur silencieux est contourné et il suffit de monter le volume. Diagnostic : `__trAudio.level()` dans la console renvoie le niveau de sortie.
+**Son** : deux bus séparés — l'ambiance reste en retrait et s'efface un instant à chaque petit son ; réglage « Ambiance de fond » dans les réglages. Entièrement composé dans le navigateur (Web Audio) — houle, nappe qui change d'accord à chaque chapitre, rumeur d'écrans (ch. 2), cœur (ch. 3), chants lointains dans les profondeurs, sons des cartes et des bulles. Il démarre seulement si l'on choisit « Plonger dans l'expérience ». Sur iPhone, l'interrupteur silencieux est contourné et il suffit de monter le volume. Diagnostic : `__trAudio.level()` dans la console renvoie le niveau de sortie.
 
 ## Architecture
 

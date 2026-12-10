@@ -32,6 +32,10 @@ class OceanAudio {
   private waveFilter: BiquadFilterNode | null = null;
   private waveGain: GainNode | null = null;
   private underFilter: BiquadFilterNode | null = null;
+  /** Deux bus séparés : l'ambiance reste en retrait, les petits sons passent devant */
+  private ambBus: GainNode | null = null;
+  private sfxBus: GainNode | null = null;
+  private ambLevel = (() => { try { return Number(localStorage.getItem('tr:amb') ?? 0.55); } catch { return 0.55; } })();
   private padGain: GainNode | null = null;
   private padOsc: OscillatorNode[] = [];
   private murmurGain: GainNode | null = null;
@@ -42,6 +46,7 @@ class OceanAudio {
   private volume = 0.7;
   private chapter = 0;
   private depth = 0;
+  private numb = 0;
   private timers: number[] = [];
   private heartRate = 0; // battements par minute, 0 = arrêt
   private heartTimer = 0;
@@ -63,6 +68,9 @@ class OceanAudio {
     this.analyser = ctx.createAnalyser();
     this.analyser.fftSize = 512;
     this.master.connect(this.comp).connect(this.analyser).connect(ctx.destination);
+    this.sfxBus = ctx.createGain();
+    this.sfxBus.gain.value = 1.15;
+    this.sfxBus.connect(this.master);
     return ctx;
   }
 
@@ -131,7 +139,9 @@ class OceanAudio {
     this.underFilter = ctx.createBiquadFilter();
     this.underFilter.type = 'lowpass';
     this.underFilter.frequency.value = 8000;
-    this.underFilter.connect(out);
+    this.ambBus = ctx.createGain();
+    this.ambBus.gain.value = this.ambLevel;
+    this.underFilter.connect(this.ambBus).connect(out);
 
     /* Houle : deux couches de bruit dont le filtre et le volume respirent (≈ 9 s par vague) */
     this.waveFilter = ctx.createBiquadFilter();
@@ -139,7 +149,7 @@ class OceanAudio {
     this.waveFilter.frequency.value = 700;
     this.waveFilter.Q.value = 0.7;
     this.waveGain = ctx.createGain();
-    this.waveGain.gain.value = 0.55;
+    this.waveGain.gain.value = 0.4;
     const w = this.loop(this.noiseBuf);
     w.connect(this.waveFilter).connect(this.waveGain).connect(this.underFilter);
     const lfo = ctx.createOscillator();
@@ -211,7 +221,7 @@ class OceanAudio {
     /* Bus du cœur */
     this.heartGain = ctx.createGain();
     this.heartGain.gain.value = 0;
-    this.heartGain.connect(out);
+    this.heartGain.connect(this.sfxBus!);
 
     w.start(); w2.start(); lfo.start(); lfo2.start();
     this.started = true;
@@ -276,7 +286,7 @@ class OceanAudio {
     this.depth = t;
     if (!this.ctx || !this.underFilter || !this.waveGain) return;
     const now = this.ctx.currentTime;
-    const f = this.chapter === 7 ? 6000 : 7000 * Math.pow(1 - t, 2.2) + 380;
+    const f = (this.chapter === 7 ? 6000 : 7000 * Math.pow(1 - t, 2.2) + 380) * (1 - this.numb * 0.85);
     this.underFilter.frequency.setTargetAtTime(f, now, 1.2);
   }
 
@@ -292,10 +302,10 @@ class OceanAudio {
     const tc = instant ? 0.3 : 2.5;
     const chord = CHORDS[this.chapter] ?? CHORDS[0];
     this.padOsc.forEach((o, i) => o.frequency.setTargetAtTime(chord[i], now, tc));
-    const padLevel = [0.045, 0.04, 0.03, 0.06, 0.08, 0.075, 0.09, 0.07][this.chapter] ?? 0.05;
+    const padLevel = [0.03, 0.028, 0.02, 0.04, 0.05, 0.045, 0.055, 0.045][this.chapter] ?? 0.03;
     this.padGain.gain.setTargetAtTime(padLevel, now, tc);
-    this.murmurGain.gain.setTargetAtTime(this.chapter === 2 ? 0.16 : 0, now, tc);
-    this.waveGain?.gain.setTargetAtTime(this.chapter <= 1 || this.chapter === 7 ? 0.7 : 0.4, now, tc);
+    this.murmurGain.gain.setTargetAtTime(this.chapter === 2 ? 0.08 : 0, now, tc);
+    this.waveGain?.gain.setTargetAtTime(this.chapter <= 1 || this.chapter === 7 ? 0.45 : 0.28, now, tc);
     // Le cœur bat doucement dans la zone crépusculaire
     this.setHeart(this.chapter === 3 ? Math.max(this.heartRate, 58) : this.heartRate > 58 ? this.heartRate : 0, false);
     this.setDepth(this.depth);
@@ -340,6 +350,31 @@ class OceanAudio {
 
   /* ───────── Effets ponctuels ───────── */
 
+  /** Sortie des effets ; abaisse brièvement l'ambiance pour que l'effet s'entende net */
+  private fx(duck = true): AudioNode {
+    if (duck && this.ctx && this.ambBus) {
+      const t = this.ctx.currentTime;
+      const g = this.ambBus.gain;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      g.linearRampToValueAtTime(this.ambLevel * 0.45, t + 0.06);
+      g.setTargetAtTime(this.ambLevel, t + 0.5, 0.45);
+    }
+    return this.sfxBus ?? this.master!;
+  }
+
+  /** Engourdissement (0–1) : le monde sonore s'étouffe, comme quand on se coupe de tout */
+  setNumb(v: number) {
+    this.numb = Math.min(1, Math.max(0, v));
+    this.setDepth(this.depth);
+  }
+
+  /** Niveau de l'ambiance de fond (0–1), réglable dans les réglages */
+  setAmbience(v: number) {
+    this.ambLevel = v;
+    if (this.ctx && this.ambBus) this.ambBus.gain.setTargetAtTime(this.ambLevel, this.ctx.currentTime, 0.2);
+  }
+
   /** Bulle : retour sonore des interactions */
   bubble(pitch = 1, level = 0.14) {
     if (!this.enabled || !this.ctx || !this.master) return;
@@ -353,7 +388,7 @@ class OceanAudio {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(level, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-    o.connect(g).connect(this.underFilter ?? this.master);
+    o.connect(g).connect(this.fx(level > 0.06));
     o.start(t);
     o.stop(t + 0.2);
   }
@@ -368,9 +403,9 @@ class OceanAudio {
     o.frequency.value = 1760 + Math.random() * 400;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.025, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.03, t + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    o.connect(g).connect(this.master);
+    o.connect(g).connect(this.fx(false));
     o.start(t);
     o.stop(t + 0.1);
   }
@@ -391,7 +426,7 @@ class OceanAudio {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.5, t + 0.04);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    s.connect(f).connect(g).connect(this.master);
+    s.connect(f).connect(g).connect(this.fx());
     s.start(t, Math.random() * 3, 0.35);
     // Note : gamme pentatonique
     const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
@@ -411,7 +446,7 @@ class OceanAudio {
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(level / (i + 1), t + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 / (i + 1));
-      o.connect(g).connect(this.master!);
+      o.connect(g).connect(this.fx(level > 0.05));
       o.start(t);
       o.stop(t + 2.5);
     });
@@ -441,7 +476,7 @@ class OceanAudio {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.7, t + 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 2);
-    s.connect(f).connect(g).connect(this.master);
+    s.connect(f).connect(g).connect(this.fx());
     s.start(t, Math.random() * 3, 2.1);
     // Bulles d'immersion
     for (let i = 0; i < 7; i++) setTimeout(() => this.bubble(0.7 + Math.random(), 0.06), 200 + i * 110);
@@ -488,7 +523,7 @@ class OceanAudio {
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.09, t + duration * 0.45);
     g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-    o.connect(f).connect(g).connect(this.master);
+    o.connect(f).connect(g).connect(this.fx());
     o.start(t);
     o.stop(t + duration + 0.1);
   }

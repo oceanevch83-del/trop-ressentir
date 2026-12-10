@@ -1,6 +1,7 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
 import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal, ScrollText, Marquee } from '../components/editorial';
 import WordsThatStay from '../interactives/WordsThatStay';
+import { HoldBreath } from '../interactives/Explore';
 import { P } from '../data/passages';
 
 export default function Chapter1() {
@@ -30,6 +31,10 @@ export default function Chapter1() {
 
       <section className="wrap interactive-wrap">
         <WordsThatStay />
+      </section>
+
+      <section className="wrap interactive-wrap">
+        <HoldBreath />
       </section>
 
       <Figure art="voyageur" variant="full" caption="Tenir debout, ne rien laisser paraître : l'image romantique d'une force qui tourne le dos. On ne voit pas son visage." />

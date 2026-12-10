@@ -2,6 +2,9 @@ import Dialog from './Dialog';
 import OceanMap from './OceanMap';
 import Library from './Library';
 import { useApp, scrollToId } from '../state';
+import { audio } from '../audio/engine';
+
+const loadAmb = () => { try { return Number(localStorage.getItem('tr:amb') ?? 0.55); } catch { return 0.55; } };
 
 function Settings() {
   const { reducedMotion, setReducedMotion, sound, setSound, volume, setVolume, fontScale, setFontScale } = useApp();
@@ -19,7 +22,11 @@ function Settings() {
         <button className={`switch ${sound ? 'is-on' : ''}`} role="switch" aria-checked={sound} onClick={() => setSound(!sound)} aria-label="Ambiance sonore"><span /></button>
       </div>
       <div className="setting">
-        <label htmlFor="vol"><strong>Volume</strong></label>
+        <label htmlFor="amb"><strong>Ambiance de fond</strong><p>La houle et les nappes. Les petits sons (cartes, bulles, cœur) restent devant.</p></label>
+        <input id="amb" type="range" min={0} max={1} step={0.05} defaultValue={loadAmb()} onChange={(e) => { const v = Number(e.target.value); audio.setAmbience(v); try { localStorage.setItem('tr:amb', String(v)); } catch { /* indisponible */ } }} />
+      </div>
+      <div className="setting">
+        <label htmlFor="vol"><strong>Volume général</strong></label>
         <input id="vol" type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} />
       </div>
       <div className="setting">

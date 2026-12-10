@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { BookOpen, ExternalLink, FlaskConical, Play, Headphones, Captions, RotateCcw } from 'lucide-react';
+import { BookOpen, ExternalLink, FlaskConical, Play, Headphones, Captions, RotateCcw, Search } from 'lucide-react';
+import Lightbox from './Lightbox';
 import { P } from '../data/passages';
 import { REF } from '../data/references';
 import { ART } from '../data/art';
@@ -210,12 +211,20 @@ export function Figure({ art, variant = 'inset', caption }: {
   const a = ART[art];
   const { reducedMotion } = useApp();
   const ref = useScrollVar<HTMLElement>(reducedMotion);
+  const [open, setOpen] = useState(false);
   if (!a) return null;
   return (
     <figure className={`figure figure--${variant}`} ref={ref as never}>
-      <div className="figure__frame">
+      <button
+        className="figure__frame"
+        onClick={() => { setOpen(true); audio.chime(523.25, 0.06); }}
+        onPointerEnter={() => audio.tick()}
+        aria-label={`Explorer l'œuvre en plein écran : ${a.title}, ${a.artist}`}
+      >
         <img src={a.src} alt={a.alt} loading="lazy" decoding="async" />
-      </div>
+        <span className="figure__explore" aria-hidden="true"><Search size={14} /> Explorer l'œuvre</span>
+      </button>
+      {open && <Lightbox art={art} onClose={() => setOpen(false)} />}
       <figcaption>
         {caption && <span className="figure__role">{caption}</span>}
         <span className="figure__credit">
