@@ -1,0 +1,99 @@
+/* Chaque chapitre a sa propre lumière, sa texture et son rythme */
+
+/* 01 — Le rivage : brume claire, lumière froide */
+.chapter--1 .chapter__header { background: radial-gradient(ellipse 70% 60% at 20% 40%, rgba(234, 245, 247, 0.1), transparent 70%); }
+.chapter--1 .chapter__title { color: var(--light); }
+.scene { margin-block: 5rem; }
+.scene__echo { display: flex; flex-direction: column; gap: 0.2rem; font-size: clamp(2rem, 4vw, 3.6rem); font-style: italic; font-weight: 300; line-height: 1.05; color: rgba(181, 220, 232, 0.28); padding-top: 2rem; }
+.scene__echo span:nth-child(2) { padding-left: 2.5rem; }
+.scene__echo span:nth-child(3) { padding-left: 5rem; color: rgba(181, 220, 232, 0.42); }
+.stage-section { margin-top: 4rem; }
+
+/* 02 — La surface : lignes horizontales, reflets, rythme saccadé */
+.chapter--2 .chapter__header { background:
+  repeating-linear-gradient(180deg, transparent 0 22px, rgba(181, 220, 232, 0.035) 22px 23px),
+  radial-gradient(ellipse 80% 50% at 70% 20%, rgba(101, 175, 199, 0.14), transparent 70%); }
+.surface-lines { position: relative; height: 4rem; margin-bottom: 2rem; }
+.surface-lines span { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(181, 220, 232, 0.45), transparent); animation: shimmer 7s ease-in-out infinite; }
+.surface-lines span:nth-child(1) { top: 10%; }
+.surface-lines span:nth-child(2) { top: 50%; animation-delay: -2s; opacity: 0.6; }
+.surface-lines span:nth-child(3) { top: 90%; animation-delay: -4s; opacity: 0.3; }
+@keyframes shimmer { 0%, 100% { transform: translateX(-12%) scaleX(0.7); } 50% { transform: translateX(12%) scaleX(1); } }
+.research-note p { font-family: var(--serif); font-weight: 300; font-size: 1.05rem; line-height: 1.75; color: var(--ink-soft); padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-radius: 4px; background: rgba(6, 20, 38, 0.4); }
+.research-note p::before { content: 'Mise en perspective — '; font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--turquoise); }
+.trap { margin: 8rem 0; padding: 10vh 0; background: linear-gradient(180deg, transparent, rgba(6, 20, 38, 0.55), transparent); }
+.trap__title { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 300; margin: 0 0 3rem; font-style: italic; }
+.trap__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.trap__col { padding: 2rem clamp(1rem, 3vw, 3rem); }
+.trap__col p { font-family: var(--serif); font-weight: 300; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.6; color: var(--ink); }
+.trap__col:first-child { border-right: 1px solid var(--line); }
+.trap__col:last-child { transform: translateY(3rem); }
+.transition-line { text-align: center; margin-top: 10rem; }
+.transition-line p { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 300; max-width: 46rem; margin: 0 auto 1.5rem; }
+
+/* 03 — Zone crépusculaire : stimuli, ondes, densité */
+.chapter--3 .chapter__header { background: radial-gradient(circle at 75% 50%, rgba(101, 175, 199, 0.12), transparent 50%); }
+.joke { margin-top: 4rem; }
+.joke__line { font-size: clamp(2rem, 6vw, 5.2rem); font-weight: 300; font-style: italic; line-height: 1.1; margin: 4rem 0; max-width: 60rem; text-wrap: balance; }
+.definition { margin-block: 7rem; }
+.definition__card { max-width: 54rem; margin: 0 auto 4rem; text-align: center; padding: 3rem clamp(1.2rem, 4vw, 4rem); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.definition__text { font-size: clamp(1.4rem, 2.8vw, 2.2rem); font-weight: 300; line-height: 1.4; margin: 1.2rem 0; }
+.definition__src { font-size: 0.85rem; color: var(--ink-mute); }
+.strata { display: grid; gap: 0; margin-block: 5rem; }
+.stratum { display: grid; grid-template-columns: 8rem minmax(0, 14rem) minmax(0, 1fr); gap: 2rem; align-items: baseline; padding: 2rem 0; border-top: 1px solid var(--line); }
+.stratum h4 { margin: 0; font-weight: 400; font-size: 1.6rem; }
+.stratum h4 small { display: block; font-family: var(--sans); font-size: 0.7rem; color: #f0c88c; letter-spacing: 0.05em; }
+.stratum p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.1rem; color: var(--ink-soft); line-height: 1.65; }
+.stratum__depth { font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--turquoise); }
+.stratum--0 { background: linear-gradient(90deg, rgba(101, 175, 199, 0.08), transparent 60%); }
+.stratum--1 { background: linear-gradient(90deg, rgba(35, 101, 138, 0.12), transparent 60%); }
+.stratum--2 { background: linear-gradient(90deg, rgba(18, 59, 96, 0.22), transparent 60%); }
+.stratum--3 { background: linear-gradient(90deg, rgba(11, 36, 64, 0.35), transparent 60%); }
+.strata__note { padding-top: 1rem; }
+.siren { padding: 12vh 0; margin: 6rem 0; background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(234, 245, 247, 0.04), transparent); }
+.siren__then { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 300; font-style: italic; margin: 3rem 0 1.5rem; }
+.siren__questions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0 0 1.4rem; }
+.siren__q span { font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 300; color: var(--glacier); opacity: calc(1 - var(--i) * 0.07); }
+.lexicon { padding: 1.6rem; border: 1px dashed var(--line); border-radius: 4px; }
+.lexicon p { font-family: var(--sans) !important; font-size: 0.95rem !important; }
+.lexicon dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; font-size: 0.9rem; color: var(--ink-soft); }
+.lexicon dt { font-family: var(--serif); font-style: italic; color: var(--light); }
+.lexicon dd { margin: 0; }
+
+/* 04 — Les courants : ondes, cercles */
+.chapter--4 .chapter__header { background: repeating-radial-gradient(circle at 15% 60%, transparent 0 40px, rgba(181, 220, 232, 0.035) 40px 41px); }
+.understand { margin-block: 6rem; }
+.understand__grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: center; max-width: 60rem; margin: 0 auto 4rem; text-align: center; }
+.understand__grid p { font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 300; margin: 0.6rem 0 0; }
+.understand__a p { color: var(--ink-mute); }
+.understand__sep { width: 1px; height: 6rem; background: linear-gradient(transparent, var(--turquoise), transparent); }
+
+/* 05 — Zone abyssale : flux, lignes, bioluminescence */
+.chapter--5 .chapter__header { background: radial-gradient(ellipse 50% 40% at 80% 70%, rgba(101, 175, 199, 0.1), transparent); }
+
+/* 06 — Le fond calme : tout ralentit */
+.chapter--calm .reveal { transition-duration: 2s; }
+.chapter--calm .chapter__header { background: radial-gradient(ellipse at 50% 50%, rgba(181, 220, 232, 0.05), transparent 60%); }
+.chapter--calm .chapter__title { font-style: italic; }
+.epigraph { margin-top: 2rem; }
+.epigraph .bigquote { margin-bottom: 2rem; }
+.epigraph__note { max-width: 40rem; margin: 0 auto 6rem; text-align: center; color: var(--ink-mute); font-size: 0.95rem; }
+
+/* 07 — La remontée : la lumière revient */
+.chapter--rise { background: linear-gradient(180deg, transparent 0%, rgba(101, 175, 199, 0.05) 50%, rgba(234, 245, 247, 0.1) 100%); }
+.chapter--rise .chapter__header { background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(234, 245, 247, 0.12), transparent 70%); }
+.finale { padding: 16vh 0; text-align: center; }
+.finale__text p { font-size: clamp(1.5rem, 3vw, 2.4rem); font-weight: 300; line-height: 1.35; max-width: 52rem; margin: 0 auto 1.6rem; text-wrap: balance; }
+.finale__strong { color: var(--light); font-size: clamp(2rem, 4.6vw, 3.8rem) !important; font-style: italic; text-shadow: 0 0 40px rgba(181, 220, 232, 0.4); }
+.finale__echo { margin-top: 6rem; color: var(--ink-mute); font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
+.finale__echo p { margin: 0 0 0.6rem; }
+
+@media (max-width: 720px) {
+  .trap__cols { grid-template-columns: 1fr; }
+  .trap__col:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+  .trap__col:last-child { transform: none; }
+  .stratum { grid-template-columns: 1fr; gap: 0.5rem; }
+  .understand__grid { grid-template-columns: 1fr; }
+  .understand__sep { width: 6rem; height: 1px; margin: 0 auto; }
+  .scene__echo { display: none; }
+}
