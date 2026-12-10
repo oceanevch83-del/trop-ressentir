@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, Search, ArrowLeft, Play, Headphones, Info } from 'lucide-react';
+import { ExternalLink, Search, ArrowLeft, Play, Headphones } from 'lucide-react';
 import { REFERENCES, CATEGORY_LABEL, type Reference } from '../data/references';
 import { MEDIA, type MediaItem } from '../data/media';
 import { ART } from '../data/art';
 import { CHAPTERS } from '../data/chapters';
-import { P } from '../data/passages';
 import { useApp, scrollToId } from '../state';
 
 type Entry =
@@ -12,13 +11,7 @@ type Entry =
   | { kind: 'media'; id: string; cat: string; title: string; who: string; year?: string; origin: 'pdf' | 'complement'; chapters: number[]; data: MediaItem }
   | { kind: 'art'; id: string; cat: string; title: string; who: string; year?: string; origin: 'pdf' | 'complement'; chapters: number[]; data: (typeof ART)[string] };
 
-const ART_CHAPTER: Record<string, number> = { voyageur: 1, vague: 2, cri: 3, moine: 6, impression: 7, carnet: 0 };
-
-const VERIF: Record<string, string> = {
-  verifie: 'Vérifiée',
-  'a-preciser': 'À préciser',
-  'non-localise': 'Non localisée',
-};
+import { ART_CHAPTER } from '../data/art';
 
 const CATS = [
   { v: 'all', l: 'Tout' },
@@ -31,14 +24,11 @@ const CATS = [
   { v: 'spectacle', l: 'Spectacle' },
   { v: 'film', l: 'Film' },
   { v: 'image', l: 'Œuvres & images' },
-  { v: 'lexique', l: 'Lexique' },
-  { v: 'piste', l: 'Pistes' },
 ];
 
 export default function Library({ focus }: { focus?: string }) {
   const { close, reducedMotion } = useApp();
   const [cat, setCat] = useState('all');
-  const [origin, setOrigin] = useState<'all' | 'pdf' | 'complement'>('all');
   const [chapter, setChapter] = useState<number>(0);
   const [q, setQ] = useState('');
   const [selected, setSelected] = useState<string | null>(focus ?? null);
@@ -50,12 +40,11 @@ export default function Library({ focus }: { focus?: string }) {
   const entries = useMemo<Entry[]>(() => [
     ...REFERENCES.map((r): Entry => ({ kind: 'ref', id: r.id, cat: r.cat, title: r.title, who: r.authors, year: r.year, origin: r.origin, chapters: r.chapters, data: r })),
     ...MEDIA.filter((m) => m.kind !== 'placeholder').map((m): Entry => ({ kind: 'media', id: m.id, cat: m.kind === 'audio' ? 'audio' : 'video', title: m.title, who: m.author, origin: 'complement', chapters: [m.chapter], data: m })),
-    ...Object.values(ART).map((a): Entry => ({ kind: 'art', id: 'art-' + a.id, cat: 'image', title: a.title, who: a.artist, year: a.date, origin: a.id === 'carnet' ? 'pdf' : 'complement', chapters: ART_CHAPTER[a.id] ? [ART_CHAPTER[a.id]] : [], data: a })),
+    ...Object.values(ART).map((a): Entry => ({ kind: 'art', id: 'art-' + a.id, cat: 'image', title: a.title, who: a.artist, year: a.date, origin: 'complement', chapters: ART_CHAPTER[a.id] ? [ART_CHAPTER[a.id]] : [], data: a })),
   ], []);
 
   const list = entries.filter((e) =>
     (cat === 'all' || e.cat === cat) &&
-    (origin === 'all' || e.origin === origin) &&
     (!chapter || e.chapters.includes(chapter)) &&
     (!q || (e.title + ' ' + e.who).toLowerCase().includes(q.toLowerCase())),
   );
@@ -73,7 +62,7 @@ export default function Library({ focus }: { focus?: string }) {
       <header className="library__head">
         <span className="kicker">Bibliothèque documentaire</span>
         <h2 className="serif">Les sources du récit</h2>
-        <p>Références issues de nos documents et recherches complémentaires, distinguées et vérifiées. Chaque fiche renvoie aux chapitres concernés.</p>
+        <p>Études, livres, films, vidéos, œuvres : tout ce qui nourrit ce documentaire. Chaque fiche renvoie aux chapitres concernés.</p>
       </header>
 
       <div className="library__filters" role="group" aria-label="Filtres">
@@ -88,14 +77,6 @@ export default function Library({ focus }: { focus?: string }) {
           ))}
         </div>
         <div className="library__selects">
-          <label>
-            Provenance
-            <select value={origin} onChange={(e) => setOrigin(e.target.value as typeof origin)}>
-              <option value="all">Toutes</option>
-              <option value="pdf">Issues de nos PDF</option>
-              <option value="complement">Recherches complémentaires</option>
-            </select>
-          </label>
           <label>
             Chapitre
             <select value={chapter} onChange={(e) => setChapter(Number(e.target.value))}>
@@ -115,8 +96,6 @@ export default function Library({ focus }: { focus?: string }) {
                 <span className="libitem__title serif">{e.title}</span>
                 <span className="libitem__who">{e.who}{e.year ? ` · ${e.year}` : ''}</span>
                 <span className="libitem__tags">
-                  <span className={`tag ${e.origin === 'pdf' ? '' : 'tag--complement'}`}>{e.origin === 'pdf' ? 'Nos PDF' : 'Complément'}</span>
-                  {e.kind === 'ref' && e.data.verification !== 'verifie' && <span className="tag tag--warn">{VERIF[e.data.verification]}</span>}
                   {e.chapters.map((n) => <span key={n} className="tag tag--ch">Ch. {String(n).padStart(2, '0')}</span>)}
                 </span>
               </button>
@@ -140,17 +119,6 @@ export default function Library({ focus }: { focus?: string }) {
                 {sel.data.details && <p><strong>Détails :</strong> {sel.data.details}</p>}
                 {sel.data.doi && <p><strong>DOI :</strong> {sel.data.doi}</p>}
                 <p><strong>Dans le récit :</strong> {sel.data.context}</p>
-                <p className={`verif verif--${sel.data.verification}`}>
-                  <Info size={14} aria-hidden /> <strong>{VERIF[sel.data.verification]}.</strong> {sel.data.verificationNote ?? 'Informations bibliographiques contrôlées.'}
-                </p>
-                {sel.data.passages?.length ? (
-                  <div className="library__passages">
-                    <strong>Passages de nos documents :</strong>
-                    {sel.data.passages.map((pid) => P[pid] && (
-                      <blockquote key={pid}><p>« {P[pid].text} »</p><cite>{pid} — {P[pid].section}</cite></blockquote>
-                    ))}
-                  </div>
-                ) : null}
                 {sel.data.url && (
                   <a className="btn btn--small" href={sel.data.url} target="_blank" rel="noreferrer">Consulter la source <ExternalLink size={13} aria-hidden /></a>
                 )}
@@ -160,7 +128,6 @@ export default function Library({ focus }: { focus?: string }) {
               <>
                 <p><strong>Média :</strong> {sel.data.source} · {sel.data.duration}</p>
                 <p><strong>Dans le récit :</strong> {sel.data.context}</p>
-                <p className="verif verif--verifie"><Info size={14} aria-hidden /> {sel.data.verified}</p>
                 <a className="btn btn--small" href={sel.data.url} target="_blank" rel="noreferrer">
                   {sel.data.kind === 'audio' ? <Headphones size={13} aria-hidden /> : <Play size={13} aria-hidden />} Ouvrir sur YouTube <ExternalLink size={13} aria-hidden />
                 </a>

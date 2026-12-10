@@ -50,3 +50,38 @@ export function useParallax<T extends HTMLElement>(strength = 40, disabled = fal
   }, [strength, disabled]);
   return [ref, y] as const;
 }
+
+/**
+ * Progression d'un élément dans la fenêtre : 0 quand son haut atteint le bas de l'écran,
+ * 1 quand son bas quitte le haut. Écrit directement une variable CSS (--sp) pour éviter
+ * un rendu React à chaque image ; le callback facultatif reçoit la valeur.
+ */
+export function useScrollVar<T extends HTMLElement>(disabled = false, cb?: (p: number) => void) {
+  const ref = useRef<T>(null);
+  const cbRef = useRef(cb);
+  cbRef.current = cb;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (disabled) { el.style.setProperty('--sp', '1'); cbRef.current?.(1); return; }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh)));
+      el.style.setProperty('--sp', p.toFixed(4));
+      cbRef.current?.(p);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [disabled]);
+  return ref;
+}

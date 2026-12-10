@@ -1,23 +1,19 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal, RefLink } from '../components/editorial';
+import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal, ScrollText } from '../components/editorial';
 import { Portraits, ProtectCompare } from '../interactives/Portraits';
-import { ArchiveLe1 } from '../components/Archive';
+import { P } from '../data/passages';
 
 export default function Chapter6() {
   return (
     <ChapterFrame num={6} className="chapter--calm">
       <div className="wrap epigraph">
-        <BigQuote size="lg" align="center" pid="C07" cite="Jean-Jacques Rousseau, Julie ou la Nouvelle Héloïse (1761), lettre XXVI — citée par Christophe André dans Le 1 hebdo">
+        <BigQuote size="lg" align="center" cite="Jean-Jacques Rousseau, Julie ou la Nouvelle Héloïse (1761), lettre XXVI">
           « Ô Julie ! Que c'est un fatal présent du ciel qu'une âme sensible ! Celui qui l'a reçu doit s'attendre à n'avoir que peine et douleur sur la terre. »
         </BigQuote>
         <Reveal className="epigraph__note">
-          <p>C'est de cette phrase, découverte dans un numéro du <RefLink id="le1-andre">1 hebdo</RefLink>, qu'est né notre sujet. Deux siècles et demi plus tard, la question demeure : la sensibilité est-elle un fardeau — ou autre chose ?</p>
+          <p>Deux siècles et demi plus tard, la question demeure : la sensibilité est-elle un fardeau — ou autre chose ?</p>
         </Reveal>
       </div>
-
-      <section className="wrap interactive-wrap archive-wrap">
-        <ArchiveLe1 />
-      </section>
 
       <Block className="measure-center">
         <Reveal><p className="kicker section-kicker">La sensibilité contre l'endurcissement</p></Reveal>
@@ -25,10 +21,10 @@ export default function Chapter6() {
         <Para id="A29" variant="large" />
       </Block>
 
-      <Figure art="moine" variant="full" caption="Une silhouette minuscule face à l'immensité. Ni fuite, ni indifférence : rester là, et regarder." strength={20} />
+      <Figure art="moine" variant="full" caption="Une silhouette minuscule face à l'immensité. Ni fuite, ni indifférence : rester là, et regarder." />
 
       <section className="wrap">
-        <Split aside={<SciBox refId="dejours-1998" label="Ouvrage cité" />}>
+        <Split aside={<SciBox refId="dejours-1998" label="À lire" />}>
           <Para id="A30" variant="large" />
           <Para id="A31" />
         </Split>
@@ -46,6 +42,8 @@ export default function Chapter6() {
           <Para id="B19" />
         </Block>
       </section>
+
+      <ScrollText kicker="Se protéger" text={P.A32.text} art="courbet" tall={2} />
 
       <section className="wrap interactive-wrap">
         <ProtectCompare />

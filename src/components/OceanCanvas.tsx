@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { getDepth, subscribeDepth } from '../hooks/depth';
 import { useApp } from '../state';
+import { audio } from '../audio/engine';
 
 /**
  * Fond océanique génératif, fixe derrière tout le documentaire :
@@ -22,6 +23,19 @@ const ramp = (stops: Rgb[], t: number) => {
 };
 
 interface Mote { x: number; y: number; r: number; vx: number; vy: number; a: number; bubble: boolean; ph: number }
+interface Ripple { x: number; y: number; t0: number }
+interface Burst { x: number; y: number; vx: number; vy: number; r: number; life: number }
+
+/** Effets déclenchés depuis le reste de l'interface (clic, carte retournée, mot libéré…) */
+const pending: { x: number; y: number; n: number; ripple: boolean }[] = [];
+export const oceanFx = {
+  burst(x: number, y: number, n = 14, ripple = true) { pending.push({ x, y, n, ripple }); },
+};
+
+const readMood = (): Rgb => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--mood').trim();
+  return /^#[0-9a-f]{6}$/i.test(v) ? hex(v) : hex('#B5DCE8');
+};
 
 export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -36,6 +50,14 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
     let motes: Mote[] = [];
     let raf = 0;
     let smoothT = getDepth().t;
+    let ripples: Ripple[] = [];
+    let bursts: Burst[] = [];
+    const ptr = { x: -999, y: -999, on: false, sx: -999, sy: -999 };
+    let mood = readMood();
+    let moodTarget = mood;
+    let frame = 0;
+    let lastScroll = window.scrollY;
+    let scrollV = 0;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -64,6 +86,21 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
     };
 
     const draw = (time: number) => {
+      frame++;
+      if (frame % 45 === 0) moodTarget = readMood();
+      mood = mix(mood, moodTarget, 0.03);
+      const sc = window.scrollY;
+      scrollV += ((sc - lastScroll) - scrollV) * 0.2;
+      lastScroll = sc;
+      while (pending.length) {
+        const b = pending.shift()!;
+        if (b.ripple) ripples.push({ x: b.x, y: b.y, t0: time });
+        for (let i = 0; i < b.n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 0.6 + Math.random() * 2.2;
+          bursts.push({ x: b.x, y: b.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.2, r: 1.5 + Math.random() * 4, life: 1 });
+        }
+      }
       const target = getDepth().t;
       smoothT += (target - smoothT) * (reducedMotion ? 1 : 0.04);
       const t = smoothT;
@@ -87,8 +124,8 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
           const spread = 90 + (i % 3) * 70;
           const rg = ctx.createLinearGradient(0, 0, 0, h * 0.95);
           const a = (0.05 + (i % 2) * 0.035) * light;
-          rg.addColorStop(0, `rgba(181,220,232,${a})`);
-          rg.addColorStop(0.6, `rgba(101,175,199,${a * 0.35})`);
+          rg.addColorStop(0, css(mix(hex('#B5DCE8'), mood, 0.55), a));
+          rg.addColorStop(0.6, css(mix(hex('#65AFC7'), mood, 0.4), a * 0.35));
           rg.addColorStop(1, 'rgba(101,175,199,0)');
           ctx.fillStyle = rg;
           ctx.beginPath();
@@ -111,18 +148,44 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
       // Lueur des profondeurs (bioluminescence discrète)
       if (t > 0.6) {
         const glow = ctx.createRadialGradient(w * 0.75, h * 0.8, 0, w * 0.75, h * 0.8, h * 0.7);
-        glow.addColorStop(0, `rgba(101,175,199,${(t - 0.6) * 0.12})`);
+        glow.addColorStop(0, css(mood, (t - 0.6) * 0.16));
         glow.addColorStop(1, 'rgba(101,175,199,0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Particules
+      // Halo qui suit le pointeur : on éclaire ce que l'on regarde
+      if (!reducedMotion && ptr.on) {
+        ptr.sx += (ptr.x - ptr.sx) * 0.12;
+        ptr.sy += (ptr.y - ptr.sy) * 0.12;
+        const hr = 180 + 60 * Math.sin(time * 0.002);
+        const hg = ctx.createRadialGradient(ptr.sx, ptr.sy, 0, ptr.sx, ptr.sy, hr);
+        hg.addColorStop(0, css(mood, 0.16));
+        hg.addColorStop(1, css(mood, 0));
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = hg;
+        ctx.fillRect(ptr.sx - hr, ptr.sy - hr, hr * 2, hr * 2);
+        ctx.restore();
+      }
+
+      // Particules : dérivent, montent, s'écartent du pointeur, filent quand on descend
       for (const m of motes) {
         if (!reducedMotion) {
           m.x += m.vx + Math.sin(time * 0.0006 + m.ph) * 0.08;
-          m.y += m.vy;
-          if (m.y < -10 || m.x < -10 || m.x > w + 10) Object.assign(m, spawn());
+          m.y += m.vy - scrollV * (0.08 + m.r * 0.09);
+          if (ptr.on) {
+            const dx = m.x - ptr.sx, dy = m.y - ptr.sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 140 * 140 && d2 > 1) {
+              const f = (1 - Math.sqrt(d2) / 140) * 1.6;
+              m.x += (dx / Math.sqrt(d2)) * f;
+              m.y += (dy / Math.sqrt(d2)) * f;
+            }
+          }
+          if (m.y < -20) Object.assign(m, spawn());
+          else if (m.y > h + 20) Object.assign(m, spawn(), { y: -10 });
+          else if (m.x < -10 || m.x > w + 10) Object.assign(m, spawn());
         }
         const alpha = m.a * (0.35 + t * 0.65);
         if (m.bubble) {
@@ -139,6 +202,32 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
         }
       }
 
+      // Ondes et bulles de clic
+      if (!reducedMotion) {
+        ripples = ripples.filter((r) => time - r.t0 < 1600);
+        for (const r of ripples) {
+          const k = (time - r.t0) / 1600;
+          for (let j = 0; j < 3; j++) {
+            const kk = k - j * 0.12;
+            if (kk <= 0) continue;
+            ctx.strokeStyle = css(mix(hex('#EAF5F7'), mood, 0.4), (1 - kk) * 0.45);
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(r.x, r.y, kk * 160, kk * 160 * 0.85, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        bursts = bursts.filter((b) => b.life > 0);
+        for (const b of bursts) {
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy = b.vy * 0.96 - 0.05; b.life -= 0.012;
+          ctx.strokeStyle = `rgba(234,245,247,${Math.max(0, b.life) * 0.8})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
       // Vignettage
       const v = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.8);
       v.addColorStop(0, 'rgba(3,10,20,0)');
@@ -152,8 +241,25 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
       raf = requestAnimationFrame(loop);
     };
 
+    const onMove = (e: PointerEvent) => {
+      ptr.x = e.clientX; ptr.y = e.clientY;
+      if (!ptr.on) { ptr.sx = ptr.x; ptr.sy = ptr.y; }
+      ptr.on = e.pointerType === 'mouse';
+    };
+    const onLeave = () => { ptr.on = false; };
+    const onDown = (e: PointerEvent) => {
+      if (reducedMotion) return;
+      const el = e.target as HTMLElement;
+      // Un clic dans le vide fait des ronds dans l'eau ; sur un contrôle, quelques bulles seulement
+      const interactive = !!el.closest('button, a, input, select, iframe, [role="dialog"]');
+      pending.push({ x: e.clientX, y: e.clientY, n: interactive ? 5 : 12, ripple: !interactive });
+      if (!interactive) audio.bubble(0.6 + Math.random() * 0.5, 0.1);
+    };
     resize();
     window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
     let unsub: (() => void) | undefined;
     if (reducedMotion) {
       draw(0);
@@ -169,6 +275,9 @@ export default function OceanCanvas({ intensity = 1 }: { intensity?: number }) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVis);
       unsub?.();
     };

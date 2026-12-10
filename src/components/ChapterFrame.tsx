@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Compass } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CHAPTERS } from '../data/chapters';
 import { useApp, scrollToId } from '../state';
-import { useInView } from '../hooks/useInView';
+import { useInView, useScrollVar } from '../hooks/useInView';
 
 export function ChapterFrame({ num, children, className = '' }: { num: number; children: ReactNode; className?: string }) {
   const c = CHAPTERS[num - 1];
@@ -20,17 +20,40 @@ function ChapterHeader({ num }: { num: number }) {
   const c = CHAPTERS[num - 1];
   const { reducedMotion } = useApp();
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.3 });
+  const scrollRef = useScrollVar<HTMLDivElement>(reducedMotion);
+  const prevDepth = num > 1 ? CHAPTERS[num - 2].depth : 0;
+  const [shown, setShown] = useState(reducedMotion ? c.depth : prevDepth);
+  // Le compteur de profondeur défile jusqu'à la profondeur du chapitre
+  useEffect(() => {
+    if (!inView || reducedMotion) { if (reducedMotion) setShown(c.depth); return; }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 2200);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(prevDepth + (c.depth - prevDepth) * e));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, reducedMotion, c.depth, prevDepth]);
   const anim = (d: number) => ({
     initial: reducedMotion ? false : { opacity: 0, y: 30, filter: 'blur(8px)' },
     animate: inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {},
     transition: { duration: 1.4, delay: d, ease: [0.22, 0.61, 0.36, 1] as const },
   });
   return (
-    <header className="chapter__header" ref={ref}>
-      <div className="chapter__num" aria-hidden="true">{String(num).padStart(2, '0')}</div>
+    <header className={`chapter__header ${inView ? 'is-in' : ''}`} ref={ref}>
+      <div className="chapter__numwrap" ref={scrollRef} aria-hidden="true">
+        <div className="chapter__num">{String(num).padStart(2, '0')}</div>
+      </div>
       <div className="chapter__headtext">
+        <div className="chapter__meter" aria-hidden="true">
+          <span className="chapter__meterval">{num < 7 ? `− ${shown.toLocaleString('fr-FR')}` : '↑ 0'}</span>
+          <span className="chapter__meterunit">mètres</span>
+        </div>
         <motion.p className="kicker" {...anim(0)}>
-          {c.kicker} · {c.zone} · {num < 7 ? `− ${c.depth.toLocaleString('fr-FR')} m` : 'remontée vers 0 m'}
+          {c.kicker} · {c.zone}
         </motion.p>
         <motion.h2 id={`${c.id}-title`} className="chapter__title serif" {...anim(0.2)}>{c.title}</motion.h2>
         <motion.p className="chapter__theme" {...anim(0.45)}>{c.theme}</motion.p>

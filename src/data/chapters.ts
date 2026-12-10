@@ -67,7 +67,7 @@ export const CHAPTERS: ChapterMeta[] = [
     theme: 'Protéger sa sensibilité sans devenir indifférent.',
     themes: ['Christophe Dejours', 'Le regard des autres', 'Se protéger ≠ indifférence'],
     interactive: 'Portraits & paroles', accent: '#B5DCE8',
-    passages: ['C07', 'A28', 'A29', 'A30', 'A31', 'A32', 'A15', 'A35', 'B13', 'B17', 'B18', 'B19'],
+    passages: ['A28', 'A29', 'A30', 'A31', 'A32', 'A15', 'A35', 'B13', 'B17', 'B18', 'B19'],
     map: { x: 32, y: 80 },
   },
   {
@@ -82,7 +82,3 @@ export const CHAPTERS: ChapterMeta[] = [
 ];
 
 /** Passages utilisés hors chapitres (prologue, coulisses). */
-export const EXTRA_USAGE: Record<string, string[]> = {
-  Prologue: ['A01', 'C06'],
-  Coulisses: ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'A37', 'B00', 'B21', 'B22'],
-};

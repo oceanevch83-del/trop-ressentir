@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { P } from '../data/passages';
 import { REF } from '../data/references';
@@ -42,14 +42,25 @@ function Dots({ n, label }: { n: number; label: string }) {
 export default function EmotionToAction() {
   const { open, reducedMotion } = useApp();
   const [i, setI] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const step = STEPS[i];
+
+  // « Laisser l'émotion avancer » : l'orbe traverse les étapes toute seule
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => {
+      if (i < STEPS.length - 1) { setI(i + 1); audio.chime(392 * Math.pow(2, [0, 4, 7, 12][i + 1] / 12), 0.1); }
+      else { setPlaying(false); audio.bloom(); }
+    }, reducedMotion ? 1500 : 4200);
+    return () => clearTimeout(id);
+  }, [playing, i, reducedMotion]);
 
   return (
     <div className="flow">
       <div className="interactive-head">
         <span className="kicker">Visualisation interactive</span>
         <h3 className="serif">Percevoir → Ressentir → Comprendre → Agir</h3>
-        <p>« La sensibilité peut donc devenir une ressource : ressentir, remarquer, comprendre et parfois agir. » Chaque étape renvoie à nos textes et aux études qu'ils citent.</p>
+        <p>« La sensibilité peut donc devenir une ressource : ressentir, remarquer, comprendre et parfois agir. » Suivez une émotion, étape par étape.</p>
       </div>
 
       <div className="flow__track" role="tablist" aria-label="Étapes">
@@ -63,13 +74,19 @@ export default function EmotionToAction() {
             role="tab"
             aria-selected={i === k}
             className={`flow__node ${i === k ? 'is-on' : ''} ${k <= i ? 'is-past' : ''}`}
-            onClick={() => { setI(k); audio.bubble(0.8 + k * 0.2); }}
+            onClick={() => { setPlaying(false); setI(k); audio.bubble(0.8 + k * 0.2); }}
           >
             <span className="flow__n">{k + 1}</span>
             <span className="flow__label">{s.label}</span>
           </button>
         ))}
         <span className="flow__maybe" aria-hidden="true">parfois</span>
+        <span className="flow__orb" aria-hidden="true" style={{ ['--pos' as string]: i } as React.CSSProperties} />
+      </div>
+      <div className="flow__play">
+        <button className="btn btn--small" onClick={() => { if (!playing) { setI(0); audio.chime(392, 0.1); } setPlaying(!playing); }} aria-pressed={playing}>
+          {playing ? 'Arrêter' : "Laisser l'émotion avancer"}
+        </button>
       </div>
 
       <AnimatePresence mode="wait">
@@ -86,11 +103,11 @@ export default function EmotionToAction() {
             <span className="kicker">Étape {i + 1} · {step.label}</span>
             <h4 className="serif">{step.head}</h4>
             {step.passages.map((id) => (
-              <p key={id}>{P[id].text} <button className="note-marker" onClick={() => open({ type: 'note', passageId: id })}>{id}</button></p>
+              <p key={id}>{P[id].text}</p>
             ))}
             {step.key === 'agir' && (
               <p className="flow__nuance">
-                Note de vérification : selon le résumé de l'étude, les enfants très sensibles sont surtout plus réceptifs à l'influence d'une parentalité négative et de retours négatifs observés. Être « davantage influencé par son environnement » vaut donc dans les deux sens.
+                À noter : selon le résumé de l'étude, les enfants très sensibles sont surtout plus réceptifs à l'influence d'une parentalité négative et de retours négatifs observés. Être « davantage influencé par son environnement » vaut donc dans les deux sens.
               </p>
             )}
           </div>
@@ -124,7 +141,7 @@ export default function EmotionToAction() {
 
       <div className="flow__warning">
         <strong>La sensibilité ne garantit pas automatiquement l'altruisme.</strong>
-        <p>« L'hypersensibilité n'est donc ni une faiblesse à corriger, ni une qualité magique : elle ne rend pas automatiquement plus empathique ou plus altruiste. » <button className="note-marker" onClick={() => open({ type: 'note', passageId: 'A34' })}>A34</button></p>
+        <p>« L'hypersensibilité n'est donc ni une faiblesse à corriger, ni une qualité magique : elle ne rend pas automatiquement plus empathique ou plus altruiste. »</p>
       </div>
     </div>
   );

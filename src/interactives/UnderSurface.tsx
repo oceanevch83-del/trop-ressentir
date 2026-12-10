@@ -31,14 +31,14 @@ const ZONES: Zone[] = [
 const FRAGMENTS = ['gênant', 'désagréable', 'irritant', 'strident', 'agressif', 'insoutenable', 'Un accident ?', 'Un incendie ?', 'Un malaise ?', 'Une chute ?', 'Quelqu’un a peur ?', 'Quelqu’un attend de l’aide ?', 'la lumière trop vive', 'une remarque', 'un regard', 'le silence qui a suivi', 'les odeurs', 'une tension dans la pièce'];
 
 export default function UnderSurface() {
-  const { reducedMotion, open, sound } = useApp();
+  const { reducedMotion, sound } = useApp();
   const [zone, setZone] = useState<string | null>(null);
   const [load, setLoad] = useState(0); // 0 → 1 : accumulation
   const [mode, setMode] = useState<'idle' | 'building' | 'breathing' | 'calm'>('idle');
   const [breath, setBreath] = useState<'in' | 'out'>('in');
   const timers = useRef<number[]>([]);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => () => { timers.current.forEach(clearTimeout); audio.setHeart(0); }, []);
 
   const accumulate = () => {
     timers.current.forEach(clearTimeout);
@@ -46,7 +46,11 @@ export default function UnderSurface() {
     if (sound) audio.siren(6);
     const steps = 18;
     for (let i = 1; i <= steps; i++) {
-      timers.current.push(window.setTimeout(() => setLoad(i / steps), i * (reducedMotion ? 120 : 480)));
+      timers.current.push(window.setTimeout(() => {
+        setLoad(i / steps);
+        audio.setHeart(62 + Math.round((i / steps) * 70));
+        if (i % 3 === 0) audio.bubble(0.5 + i / steps, 0.08);
+      }, i * (reducedMotion ? 120 : 480)));
     }
     timers.current.push(window.setTimeout(() => breathe(), steps * (reducedMotion ? 120 : 480) + 1500));
   };
@@ -55,6 +59,7 @@ export default function UnderSurface() {
     timers.current.forEach(clearTimeout);
     setMode('breathing');
     setLoad(0);
+    audio.setHeart(120);
     // 3 cycles : inspirer 4 s, expirer 6 s
     let t = 0;
     for (let c = 0; c < 3; c++) {
@@ -63,7 +68,9 @@ export default function UnderSurface() {
       timers.current.push(window.setTimeout(() => setBreath('out'), t));
       t += 6000;
     }
-    timers.current.push(window.setTimeout(() => setMode('calm'), t));
+    // Le cœur ralentit à chaque expiration
+    [0, 1, 2].forEach((c) => timers.current.push(window.setTimeout(() => audio.setHeart([104, 82, 66][c]), c * 10000 + 4000)));
+    timers.current.push(window.setTimeout(() => { setMode('calm'); audio.setHeart(0); audio.bloom(); }, t));
   };
 
   const z = ZONES.find((x) => x.key === zone);
@@ -75,11 +82,11 @@ export default function UnderSurface() {
         <span className="kicker">Expérience interactive</span>
         <h3 className="serif">Sous la surface</h3>
         <p>Une silhouette, et ce qui l'entoure. Explorez chaque source de stimuli, puis laissez-les s'accumuler — avant de reprendre votre souffle.</p>
-        <p className="under__disclaimer">Cette expérience n'est ni un test ni un diagnostic. Elle illustre des passages de nos articles.</p>
+        <p className="under__disclaimer">Cette expérience n'est ni un test ni un diagnostic. Elle donne à éprouver ce que décrit ce chapitre.</p>
       </div>
 
       <div className="under__layout">
-        <div className={`under__stage mode-${mode}`} style={{ ['--load' as string]: load } as React.CSSProperties}>
+        <div className={`under__stage mode-${mode}`} style={{ ['--load' as string]: load, ['--beat' as string]: `${60 / (62 + load * 70)}s` } as React.CSSProperties}>
           <svg viewBox="0 0 400 400" className="under__svg" aria-hidden="true">
             <defs>
               <radialGradient id="body-glow" cx="50%" cy="45%" r="50%">
@@ -148,9 +155,9 @@ export default function UnderSurface() {
             )}
             {mode === 'breathing' && <p className="muted">Respiration guidée : trois cycles, environ trente secondes.</p>}
             {mode === 'calm' && (
-              <p className="under__calm serif">« Elles se sentent aussi mieux dans un environnement calme et rassurant. » <button className="note-marker" onClick={() => open({ type: 'note', passageId: 'B18' })}>B18</button></p>
+              <p className="under__calm serif">« Elles se sentent aussi mieux dans un environnement calme et rassurant. »</p>
             )}
-            {sound && <p className="muted small">Son activé : une sirène lointaine, volontairement douce, accompagne l'accumulation.</p>}
+            <p className="muted small">{sound ? "Avec le son : une sirène lointaine, volontairement douce, et un cœur qui s'accélère puis ralentit avec votre souffle." : "Activez le son (en haut à droite) pour entendre le cœur s'accélérer puis ralentir."}</p>
           </div>
 
           <AnimatePresence mode="wait">
@@ -160,7 +167,7 @@ export default function UnderSurface() {
                 <h4 className="serif">{z.title}</h4>
                 <p>{z.text}</p>
                 {z.passages.map((id) => (
-                  <blockquote key={id}><p>{P[id].text}</p><button className="note-marker" onClick={() => open({ type: 'note', passageId: id })}>{id}</button></blockquote>
+                  <blockquote key={id}><p>{P[id].text}</p></blockquote>
                 ))}
               </motion.div>
             ) : (

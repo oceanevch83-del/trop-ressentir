@@ -4,23 +4,6 @@
 .interactive-count { font-size: 0.78rem; color: var(--turquoise) !important; letter-spacing: 0.1em; }
 
 /* ───────── Les mots qui restent ───────── */
-.words__stage { position: relative; min-height: 640px; border-radius: 8px; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 50%, rgba(18, 59, 96, 0.35), rgba(6, 20, 38, 0.2) 70%); border: 1px solid var(--line); }
-.words__cloud { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.words__item { position: absolute; transform: translate(0, -50%); }
-.words__item.is-in { animation: float 14s ease-in-out infinite; animation-delay: calc(var(--i) * -1.7s); }
-@keyframes float { 0%, 100% { transform: translate(0, -50%); } 50% { transform: translate(12px, calc(-50% - 10px)); } }
-.words__btn { background: none; border: 0; font-size: clamp(1.1rem, calc(var(--size) * 0.62), var(--size)); font-weight: 300; font-style: italic; color: var(--ink); padding: 0.3rem 0.5rem; text-align: left; line-height: 1.1; transition: color 0.4s, text-shadow 0.4s; }
-.words__btn:hover, .words__item.is-sel .words__btn { color: var(--light); text-shadow: 0 0 24px rgba(181, 220, 232, 0.7); }
-.words__item.is-seen .words__btn { color: var(--glacier); }
-.words__panel { position: absolute; right: 1.2rem; top: 1.2rem; bottom: 1.2rem; width: min(30rem, calc(100% - 2.4rem)); overflow-y: auto;
-  background: rgba(6, 20, 38, 0.92); border: 1px solid var(--line); border-radius: 6px; padding: 1.8rem; backdrop-filter: blur(10px); z-index: 2; }
-.words__close { position: absolute; top: 0.8rem; right: 0.8rem; }
-.words__phrase { font-size: 1.8rem; font-style: italic; margin: 0 2rem 0.8rem 0; line-height: 1.15; }
-.words__intro { color: var(--ink-soft); }
-.words__passages blockquote, .under__card blockquote, .waves__card blockquote { margin: 0.9rem 0; padding-left: 1rem; border-left: 1px solid var(--turquoise); }
-.words__passages blockquote p, .under__card blockquote p, .waves__card blockquote p { font-family: var(--serif); font-weight: 300; margin: 0 0 0.3rem; font-size: 1rem; color: var(--ink); line-height: 1.6; }
-.words__passages .note-marker, .under__card .note-marker, .waves__card .note-marker { margin-left: 0; }
 
 /* ───────── Scroll de l'indifférence ───────── */
 .feed__layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
@@ -144,7 +127,6 @@
 .compare { display: grid; grid-template-columns: 1fr minmax(0, 0.8fr) 1fr; gap: 2rem; align-items: center; }
 .compare__col ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.2rem; }
 .compare__col li p { font-family: var(--serif); font-weight: 300; font-size: 1.08rem; margin: 0 0 0.2rem; line-height: 1.55; }
-.compare__col li .note-marker { margin-left: 0; }
 .compare__col--protect { text-align: right; }
 .compare__col--protect li p { color: var(--light); }
 .compare__col--indiff li p { color: var(--ink-mute); }
@@ -178,11 +160,6 @@
   .compare__center { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 720px) {
-  .words__stage { min-height: 0; padding: 1rem; }
-  .words__cloud { position: static; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
-  .words__item { position: static; transform: none !important; animation: none !important; }
-  .words__btn { font-size: 1.3rem; }
-  .words__panel { position: relative; inset: auto; width: 100%; margin-top: 1rem; }
   .under__hot span { display: none; }
   .under__hot { padding: 0.55rem; }
   .waves__btn { font-size: 0.62rem; padding: 0.3rem 0.45rem; }

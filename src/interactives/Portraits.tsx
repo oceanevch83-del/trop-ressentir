@@ -9,8 +9,8 @@ import { Reveal } from '../components/editorial';
  */
 const VOICES = [
   { name: 'Christophe Dejours', role: 'Psychiatre et psychanalyste, spécialiste de la psychodynamique du travail', said: 'Souffrance en France (1998) : les mécanismes sociaux qui conduisent à une tolérance croissante face à la souffrance et à l’injustice.', pid: 'A30', ref: 'dejours-1998' },
-  { name: 'Jean-Jacques Rousseau', role: 'Écrivain et philosophe (1712-1778)', said: '« Que c’est un fatal présent du ciel qu’une âme sensible ! » — la citation qui a fait naître ce sujet.', pid: 'C07', ref: 'rousseau-julie' },
-  { name: 'Christophe André', role: 'Psychiatre', said: 'Son article dans Le 1 hebdo, « Sommes-nous trop sensibles ? », cite Rousseau : point de départ de l’enquête.', pid: 'C07', ref: 'le1-andre' },
+  { name: 'Jean-Jacques Rousseau', role: 'Écrivain et philosophe (1712-1778)', said: '« Que c’est un fatal présent du ciel qu’une âme sensible ! » Deux siècles et demi plus tard, la question reste entière.', pid: '', ref: 'rousseau-julie' },
+  { name: 'Christophe André', role: 'Psychiatre', said: 'Son texte « Hypersensible ou ultranombriliste ? », dans Le 1 hebdo n° 530 « Sommes-nous trop sensibles ? » (29 janvier 2025), convoque la phrase de Rousseau.', pid: '', ref: 'le1-andre' },
   { name: 'Olivia Gazalé', role: 'Philosophe', said: 'Le « mythe de la virilité » : un idéal qui devient contrainte, des preuves de force et de maîtrise de soi à fournir.', pid: 'A06', ref: 'gazale-2017' },
   { name: 'Julie Berès', role: 'Metteuse en scène', said: 'La Tendresse : de jeunes hommes face à l’injonction d’être forts, et la difficulté de reconnaître leurs faiblesses.', pid: 'A07', ref: 'beres-tendresse' },
   { name: 'Bianca Acevedo', role: 'Chercheuse en neurosciences', said: 'Des liens entre sensibilité, attention, conscience des émotions et empathie, observés en neuro-imagerie.', pid: 'A19', ref: 'acevedo-2018' },
@@ -28,7 +28,7 @@ export function Portraits() {
       <div className="interactive-head">
         <span className="kicker">Portraits</span>
         <h3 className="serif">Les voix de l'enquête</h3>
-        <p>Les autrices et auteurs sur lesquels s'appuient nos deux articles.</p>
+        <p>Philosophes, chercheuses, artistes, soignants : celles et ceux qui ont mis des mots sur ce que l'on ressent.</p>
       </div>
       <div className="portraits__layout">
         <ul className="portraits__list">
@@ -47,7 +47,6 @@ export function Portraits() {
           <p className="portraits__role">{v.role}</p>
           <p className="portraits__said serif">{v.said}</p>
           <div className="portraits__actions">
-            <button className="btn btn--small" onClick={() => open({ type: 'note', passageId: v.pid })}>Passage {v.pid}</button>
             <button className="btn btn--small btn--ghost" onClick={() => open({ type: 'library', focus: v.ref })}>Fiche bibliographique</button>
           </div>
         </Reveal>
@@ -58,11 +57,10 @@ export function Portraits() {
 
 /** Se protéger ≠ devenir indifférent — uniquement des citations de nos textes */
 export function ProtectCompare() {
-  const { open } = useApp();
+
   const Q = ({ id, cut }: { id: string; cut?: string }) => (
     <li>
       <p>« {cut ?? P[id].text} »</p>
-      <button className="note-marker" onClick={() => open({ type: 'note', passageId: id })}>{id}</button>
     </li>
   );
   return (
@@ -77,7 +75,6 @@ export function ProtectCompare() {
       </div>
       <div className="compare__center">
         <p className="serif">{P.A32.text}</p>
-        <button className="note-marker" onClick={() => open({ type: 'note', passageId: 'A32' })}>A32</button>
       </div>
       <div className="compare__col compare__col--indiff">
         <span className="kicker">Devenir indifférent</span>

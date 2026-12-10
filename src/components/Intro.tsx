@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, Compass, Library, Volume2, VolumeX } from 'lucide-react';
+import { ChevronDown, Compass, Library, Headphones, VolumeX } from 'lucide-react';
 import { useApp, scrollToId } from '../state';
 import { audio } from '../audio/engine';
 
@@ -9,7 +9,7 @@ import { audio } from '../audio/engine';
  * le titre apparaît lettre à lettre, puis la phrase d'accroche et l'invitation à plonger.
  */
 export default function Intro() {
-  const { reducedMotion, open, sound, setSound, setEntered } = useApp();
+  const { reducedMotion, open, setSound, setEntered } = useApp();
   const [diving, setDiving] = useState(false);
   const [stage, setStage] = useState(reducedMotion ? 3 : 0);
 
@@ -19,8 +19,9 @@ export default function Intro() {
     return () => ts.forEach(clearTimeout);
   }, [reducedMotion]);
 
-  const dive = () => {
-    audio.whoosh();
+  const dive = (withSound: boolean) => {
+    setSound(withSound);
+    if (withSound) setTimeout(() => audio.whoosh(), 120);
     setEntered(true);
     if (reducedMotion) { scrollToId('prologue', true); return; }
     setDiving(true);
@@ -68,9 +69,14 @@ export default function Intro() {
           animate={stage >= 3 ? { opacity: 1 } : {}}
           transition={{ duration: 1.4 }}
         >
-          <button className="btn btn--primary intro__cta" onClick={dive}>
-            Plonger dans l'expérience <ChevronDown size={16} aria-hidden />
+          <div className="intro__dive">
+          <button className="btn btn--primary intro__cta" onClick={() => dive(true)}>
+            <Headphones size={17} aria-hidden /> Plonger dans l'expérience <ChevronDown size={16} aria-hidden />
           </button>
+          <button className="btn btn--ghost intro__silent" onClick={() => dive(false)}>
+            <VolumeX size={15} aria-hidden /> Plonger en silence
+          </button>
+          </div>
           <div className="intro__secondary">
             <button className="btn btn--ghost btn--small" onClick={() => open({ type: 'map' })}>
               <Compass size={15} aria-hidden /> Accès direct aux chapitres
@@ -78,12 +84,8 @@ export default function Intro() {
             <button className="btn btn--ghost btn--small" onClick={() => open({ type: 'library' })}>
               <Library size={15} aria-hidden /> Bibliothèque
             </button>
-            <button className="btn btn--ghost btn--small" onClick={() => setSound(!sound)} aria-pressed={sound}>
-              {sound ? <Volume2 size={15} aria-hidden /> : <VolumeX size={15} aria-hidden />}
-              {sound ? 'Son activé' : 'Activer le son (casque conseillé)'}
-            </button>
           </div>
-          <p className="intro__note">Le son est désactivé par défaut. Durée de lecture complète : environ 45 minutes, hors vidéos.</p>
+          <p className="intro__note">Avec le son : houle, battements de cœur, nappes qui changent à chaque profondeur. Casque conseillé, volume du téléphone monté. Vous pourrez couper le son à tout moment.</p>
         </motion.div>
       </div>
       <div className="intro__scrollhint" aria-hidden="true"><span /></div>

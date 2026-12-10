@@ -1,4 +1,4 @@
-import { ArrowUp, Library, FileText, Compass } from 'lucide-react';
+import { ArrowUp, Library, Compass } from 'lucide-react';
 import { Reveal } from '../components/editorial';
 import { useApp, scrollToId } from '../state';
 import { ART } from '../data/art';
@@ -16,7 +16,6 @@ export default function Fin() {
             <button className="btn btn--primary" onClick={() => scrollToId('accueil', reducedMotion)}><ArrowUp size={15} aria-hidden /> Revenir au début</button>
             <button className="btn" onClick={() => open({ type: 'map' })}><Compass size={15} aria-hidden /> Carte</button>
             <button className="btn" onClick={() => open({ type: 'library' })}><Library size={15} aria-hidden /> Bibliothèque</button>
-            <button className="btn" onClick={() => open({ type: 'coulisses' })}><FileText size={15} aria-hidden /> Coulisses & inventaire</button>
           </div>
         </Reveal>
 
@@ -24,7 +23,7 @@ export default function Fin() {
           <Reveal className="credits__col">
             <h3 className="kicker">Écriture et enquête</h3>
             <p>Amandine Habay<br />Océane Viola–Chotteau</p>
-            <p className="muted small">Master 2 — semestre 1. Deux articles et un carnet de bord, à l'origine de chaque passage de ce documentaire.</p>
+            <p className="muted small">Master 2 — semestre 1.</p>
           </Reveal>
           <Reveal className="credits__col" delay={120}>
             <h3 className="kicker">Images</h3>
@@ -32,12 +31,12 @@ export default function Fin() {
               {Object.values(ART).map((a) => (
                 <li key={a.id}><em>{a.title}</em> — {a.artist}, {a.date}. {a.license}. <a href={a.sourceUrl} target="_blank" rel="noreferrer">Source</a></li>
               ))}
-              <li>Fonds océaniques, particules, silhouettes et cartes : illustrations génératives originales.</li>
+              <li>Fonds océaniques, particules, ondes, silhouettes et cartes : illustrations génératives originales.</li>
             </ul>
           </Reveal>
           <Reveal className="credits__col" delay={240}>
             <h3 className="kicker">Son et médias</h3>
-            <p>Ambiance sonore générée en direct (Web Audio), désactivée par défaut. Vidéos et audios intégrés depuis YouTube en mode « sans cookie », chargés uniquement à la demande ; droits réservés à leurs auteurs et diffuseurs.</p>
+            <p>Ambiance sonore composée et générée en direct dans le navigateur (Web Audio) : houle, nappes, battements de cœur, bulles. Elle ne démarre que si vous la choisissez. Vidéos et audios intégrés depuis YouTube en mode « sans cookie », chargés uniquement à la demande ; droits réservés à leurs auteurs et diffuseurs.</p>
             <h3 className="kicker">Avertissement</h3>
             <p className="small">Ce webdocumentaire est un travail journalistique. Il ne constitue ni un test, ni un diagnostic, ni un avis médical.</p>
           </Reveal>

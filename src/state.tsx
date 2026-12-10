@@ -1,13 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { audio } from './audio/engine';
-import type { DocId } from './data/passages';
 
 export type Panel =
   | { type: 'map' }
   | { type: 'library'; focus?: string }
-  | { type: 'note'; passageId: string }
-  | { type: 'doc'; doc: DocId }
-  | { type: 'coulisses' }
   | { type: 'settings' }
   | null;
 
@@ -29,7 +25,20 @@ interface AppState {
   setCurrent: (n: number) => void;
   entered: boolean;
   setEntered: (v: boolean) => void;
+  mood: string | null;
+  setMood: (v: string | null) => void;
 }
+
+/** Ce que l'on ressent en arrivant : teinte la lumière de l'océan pendant tout le parcours */
+export const MOODS = [
+  { id: 'calme', label: 'Calme', color: '#7fd1c7', line: 'une eau tranquille' },
+  { id: 'fatigue', label: 'Fatigué·e', color: '#8aa3c9', line: 'une eau lourde' },
+  { id: 'inquiet', label: 'Inquiet·e', color: '#c9a86b', line: 'une eau trouble' },
+  { id: 'triste', label: 'Triste', color: '#7a9bd6', line: 'une eau profonde' },
+  { id: 'curieux', label: 'Curieux·se', color: '#9fe3f2', line: 'une eau claire' },
+  { id: 'deborde', label: 'Débordé·e', color: '#d58f9b', line: 'une eau qui déborde' },
+  { id: 'rien', label: 'Rien de particulier', color: '#b5dce8', line: 'une eau immobile' },
+] as const;
 
 const Ctx = createContext<AppState | null>(null);
 
@@ -55,6 +64,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [visited, setVisited] = useState<number[]>(() => load('visited', []));
   const [current, setCurrent] = useState(0);
   const [entered, setEntered] = useState(false);
+  const [mood, setMoodState] = useState<string | null>(null);
+  const setMood = useCallback((v: string | null) => {
+    setMoodState(v);
+    const m = MOODS.find((x) => x.id === v);
+    document.documentElement.style.setProperty('--mood', m ? m.color : 'var(--sky)');
+    document.documentElement.dataset.mood = v ?? '';
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.motion = reducedMotion ? 'reduced' : 'full';
@@ -93,8 +109,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppState>(() => ({
     reducedMotion, setReducedMotion: setRM, sound, setSound, volume, setVolume,
     fontScale, setFontScale: setFS, panel, open, close, visited, markVisited,
-    current, setCurrent, entered, setEntered,
-  }), [reducedMotion, sound, setSound, volume, setVolume, fontScale, panel, open, close, visited, markVisited, current, entered]);
+    current, setCurrent, entered, setEntered, mood, setMood,
+  }), [reducedMotion, sound, setSound, volume, setVolume, fontScale, panel, open, close, visited, markVisited, current, entered, mood, setMood]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

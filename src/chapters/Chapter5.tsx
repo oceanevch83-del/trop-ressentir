@@ -1,5 +1,5 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, SciBox, Reveal } from '../components/editorial';
+import { BigQuote, Para, SciBox, Reveal, Marquee } from '../components/editorial';
 import EmotionToAction from '../interactives/EmotionToAction';
 
 export default function Chapter5() {
@@ -21,10 +21,10 @@ export default function Chapter5() {
         </Split>
       </section>
 
+      <Marquee words={['percevoir', 'ressentir', 'comprendre', 'agir', 'remarquer', 'tendre la main', 'rester']} />
+
       <div className="wrap">
-        <BigQuote size="xl" align="right" pid="A27">
-          Ressentir, remarquer, comprendre et parfois agir.
-        </BigQuote>
+        <BigQuote size="xl" align="right">Ressentir, remarquer, comprendre et parfois agir.</BigQuote>
       </div>
 
       <Block className="measure-center">

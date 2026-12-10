@@ -13,7 +13,7 @@ const PEOPLE = [
 ];
 
 export default function EmpathyWaves() {
-  const { reducedMotion, open } = useApp();
+  const { reducedMotion } = useApp();
   const [r, setR] = useState(0);
   const [running, setRunning] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
@@ -108,10 +108,10 @@ export default function EmpathyWaves() {
             <h4 className="serif">{s.label}</h4>
             <p>{s.text}</p>
             {s.passages.map((id) => (
-              <blockquote key={id}><p>{P[id].text}</p><button className="note-marker" onClick={() => open({ type: 'note', passageId: id })}>{id}</button></blockquote>
+              <blockquote key={id}><p>{P[id].text}</p></blockquote>
             ))}
             {sel === 4 && (
-              <p className="waves__caveat">« Cela ne signifie pas forcément qu'une personne hypersensible est plus généreuse ou plus empathique — ce n'est pas une garantie de bonté. » <button className="note-marker" onClick={() => open({ type: 'note', passageId: 'A21' })}>A21</button></p>
+              <p className="waves__caveat">« Cela ne signifie pas forcément qu'une personne hypersensible est plus généreuse ou plus empathique — ce n'est pas une garantie de bonté. »</p>
             )}
           </>
         ) : (

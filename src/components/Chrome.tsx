@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Compass, Library, Volume2, VolumeX, Settings2, FileText } from 'lucide-react';
+import { Compass, Library, Volume2, VolumeX, Settings2 } from 'lucide-react';
 import { CHAPTERS } from '../data/chapters';
 import { useDepth } from '../hooks/depth';
 import { useApp, scrollToId } from '../state';
@@ -19,8 +19,9 @@ export default function Chrome() {
     if (d.chapter !== lastChapter.current) {
       if (d.chapter > 0) {
         markVisited(d.chapter);
-        if (lastChapter.current !== 0) audio.whoosh();
+        if (lastChapter.current !== 0) audio.whoosh(d.chapter < lastChapter.current || d.chapter === 7);
       }
+      audio.setChapter(d.chapter);
       lastChapter.current = d.chapter;
       setCurrent(d.chapter);
     }
@@ -54,10 +55,7 @@ export default function Chrome() {
           <button className="icon-btn" onClick={() => open({ type: 'library' })} aria-label="Bibliothèque documentaire" title="Bibliothèque">
             <Library size={18} />
           </button>
-          <button className="icon-btn" onClick={() => open({ type: 'coulisses' })} aria-label="Coulisses : carnet de bord, documents et inventaire" title="Coulisses">
-            <FileText size={18} />
-          </button>
-          <button className="icon-btn" onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={sound ? 'Couper le son' : 'Activer le son'} title={sound ? 'Couper le son' : 'Activer le son'}>
+          <button className={`icon-btn ${sound ? 'is-sound' : 'is-muted'}`} onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={sound ? 'Couper le son' : 'Activer le son'} title={sound ? 'Couper le son' : 'Activer le son'}>
             {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
           <button className="icon-btn" onClick={() => open({ type: 'settings' })} aria-label="Réglages d'accessibilité" title="Réglages">

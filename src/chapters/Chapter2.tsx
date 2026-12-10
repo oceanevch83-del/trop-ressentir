@@ -1,11 +1,9 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal } from '../components/editorial';
+import { BigQuote, Para, Figure, SciBox, MediaBlock, Reveal, ScrollText } from '../components/editorial';
 import IndifferenceScroll from '../interactives/IndifferenceScroll';
 import { P } from '../data/passages';
-import { useApp } from '../state';
 
 export default function Chapter2() {
-  const { open } = useApp();
   return (
     <ChapterFrame num={2}>
       <div className="wrap surface-lines" aria-hidden="true"><span /><span /><span /></div>
@@ -16,25 +14,23 @@ export default function Chapter2() {
         <Para id="A10" />
       </Block>
 
-      <Figure art="vague" variant="inset" caption="La surface agitée — les barques dans la vague, et au loin une montagne immobile." strength={30} />
-
-      <Block className="measure-center">
-        <Para id="A11" variant="large" />
-      </Block>
+      <Figure art="vague" variant="inset" caption="La surface agitée : les barques dans la vague, et au loin une montagne immobile." />
 
       <section className="wrap interactive-wrap">
         <IndifferenceScroll />
       </section>
 
+      <ScrollText kicker="Ni cruels, ni insensibles" text={P.A11.text} />
+
       <div className="wrap">
-        <BigQuote size="xl" align="center" pid="A15">La voir sans vraiment regarder et l'entendre sans vraiment l'écouter.</BigQuote>
+        <BigQuote size="xl" align="center">La voir sans vraiment regarder et l'entendre sans vraiment l'écouter.</BigQuote>
       </div>
       <Block className="measure-center"><Para id="A15" /></Block>
 
       {/* La recherche */}
       <section className="wrap">
         <Reveal><p className="kicker section-kicker">Ce que dit la recherche</p></Reveal>
-        <Split aside={<SciBox refId="guo-2013" label="Étude citée — à corriger" />}>
+        <Split aside={<SciBox refId="guo-2013" label="L'étude de 2013" />}>
           <Para id="A12" />
           <Para id="A13" />
           <Para id="A14" variant="large" />
@@ -42,11 +38,13 @@ export default function Chapter2() {
         <Split reverse aside={<SciBox refId="gao-2017" label="Pour nuancer" />}>
           <Reveal className="research-note">
             <p>
-              Les mécanismes de désensibilisation restent débattus. Dans l'étude de 2013, une courte exposition à des contenus violents réduit l'activation de régions associées à l'empathie pour la douleur. Une autre étude, en 2017, ne retrouve pas cet effet chez des joueurs exposés de longue date à des jeux vidéo violents. C'est exactement la prudence que demande notre article : la question ne se résume pas à l'idée que « voir de la violence rend insensible ».
+              Les mécanismes de désensibilisation restent débattus. Dans l'étude de 2013, une courte exposition à des contenus violents réduit l'activation de régions associées à l'empathie pour la douleur. Une autre étude, en 2017, ne retrouve pas cet effet chez des joueurs exposés de longue date à des jeux vidéo violents. La question ne se résume donc pas à l'idée que « voir de la violence rend insensible ».
             </p>
           </Reveal>
         </Split>
       </section>
+
+      <Figure art="whistler" variant="full" caption="La ville dans la brume, une barque seule sur l'eau. Ce que l'on perçoit à peine — et qui pourtant compte." />
 
       {/* Un monde qui ne ressent plus */}
       <section className="wrap">
@@ -71,7 +69,6 @@ export default function Chapter2() {
               <p>Mais elles s'exposent ainsi à des images qui les épuisent, jusqu'à ressentir de la fatigue, de l'irritabilité, des troubles du sommeil, un sentiment d'impuissance…</p>
             </Reveal>
           </div>
-          <Reveal><button className="note-marker" onClick={() => open({ type: 'note', passageId: 'B16' })}>B16</button></Reveal>
         </div>
       </section>
 
@@ -84,7 +81,7 @@ export default function Chapter2() {
 
       <div className="wrap transition-line">
         <Reveal>
-          <p className="serif">{P.A16.text} <button className="note-marker" onClick={() => open({ type: 'note', passageId: 'A16' })}>A16</button></p>
+          <p className="serif">{P.A16.text}</p>
           <span className="kicker">On plonge.</span>
         </Reveal>
       </div>

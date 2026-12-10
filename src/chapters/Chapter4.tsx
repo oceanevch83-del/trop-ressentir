@@ -1,14 +1,13 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, SciBox, MediaBlock, Reveal } from '../components/editorial';
+import { BigQuote, Para, SciBox, MediaBlock, Reveal, ScrollText } from '../components/editorial';
 import EmpathyWaves from '../interactives/EmpathyWaves';
+import { P } from '../data/passages';
 
 export default function Chapter4() {
   return (
     <ChapterFrame num={4}>
       <div className="wrap">
-        <BigQuote size="xl" pid="A22">
-          Si certains détails peuvent paraître insignifiants, c'est pourtant à partir d'eux que commence l'empathie.
-        </BigQuote>
+        <BigQuote size="xl">Si certains détails peuvent paraître insignifiants, c'est pourtant à partir d'eux que commence l'empathie.</BigQuote>
       </div>
 
       <section className="wrap">
@@ -35,11 +34,11 @@ export default function Chapter4() {
             <p className="serif">être attentif à son état, reconnaître son émotion, se laisser toucher</p>
           </div>
         </Reveal>
-        <Block className="measure-center no-wrap">
-          <Para id="A23" variant="large" />
-          <Para id="B08" />
-        </Block>
       </section>
+
+      <ScrollText kicker="Se laisser toucher" text={P.A23.text} />
+
+      <Block className="measure-center"><Para id="B08" variant="large" /></Block>
 
       <section className="wrap">
         <Reveal><p className="kicker section-kicker">Les chercheuses, à l'écran</p></Reveal>

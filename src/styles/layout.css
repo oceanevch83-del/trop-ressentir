@@ -21,7 +21,7 @@
 .intro__kicker { margin-bottom: 2.4rem; color: var(--glacier); }
 .intro__title {
   margin: 0; font-family: var(--serif); font-weight: 300; line-height: 0.86;
-  font-size: clamp(4rem, 15vw, 13.5rem); letter-spacing: 0.02em; color: var(--light);
+  font-size: clamp(4rem, min(15vw, 19vh), 13.5rem); letter-spacing: 0.02em; color: var(--light);
   display: flex; flex-direction: column; align-items: center;
   text-shadow: 0 0 60px rgba(101, 175, 199, 0.35);
 }
@@ -29,13 +29,14 @@
 .intro__word:last-child { font-style: italic; font-size: 0.62em; letter-spacing: 0.12em; color: var(--glacier); margin-top: 0.15em; }
 .intro__word span { display: inline-block; }
 .intro__tagline {
-  margin: 3rem auto 2.6rem; font-size: clamp(1.15rem, 2.3vw, 1.7rem); font-weight: 300;
+  margin: clamp(1.6rem, 4vh, 3rem) auto clamp(1.6rem, 3.5vh, 2.6rem); font-size: clamp(1.15rem, 2.3vw, 1.7rem); font-weight: 300;
   font-style: italic; color: var(--ink-soft); line-height: 1.5;
 }
-.intro__actions { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.intro__actions { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+.intro__dive { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.8rem 1rem; }
 .intro__cta { font-size: 0.82rem; padding: 1rem 1.8rem; box-shadow: 0 0 50px rgba(181, 220, 232, 0.25); }
 .intro__secondary { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-.intro__note { font-size: 0.75rem; color: var(--ink-mute); margin: 0; }
+.intro__note { font-size: 0.75rem; color: var(--ink-mute); margin: 0; max-width: 34rem; }
 .intro__scrollhint {
   position: absolute; bottom: 1.6rem; left: 50%; width: 1px; height: 54px; overflow: hidden;
   background: rgba(181, 220, 232, 0.15);
