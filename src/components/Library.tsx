@@ -17,12 +17,9 @@ const CATS = [
   { v: 'all', l: 'Tout' },
   { v: 'etude', l: 'Études' },
   { v: 'ouvrage', l: 'Ouvrages' },
-  { v: 'presse', l: 'Presse' },
   { v: 'video', l: 'Vidéos' },
-  { v: 'audio', l: 'Podcasts & audio' },
-  { v: 'citation', l: 'Citations' },
+  { v: 'audio', l: 'Audio' },
   { v: 'spectacle', l: 'Spectacle' },
-  { v: 'film', l: 'Film' },
   { v: 'image', l: 'Œuvres & images' },
 ];
 

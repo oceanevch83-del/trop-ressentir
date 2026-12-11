@@ -13,7 +13,7 @@ import { oceanFx } from '../components/OceanCanvas';
 
 const HOLD_MS = 9000;
 const SPOTS = [[6, 12], [62, 10], [10, 72], [66, 78], [4, 42], [70, 44], [30, 4], [34, 86]];
-const INJ = ['Sois fort.', 'Ne pleure pas.', "C'est rien.", 'Prends sur toi.', 'Ça va.', 'Tiens bon.', 'Passe à autre chose.', 'Ne montre rien.'];
+const INJ = ['Allez, sois fort.', 'Il faut pas pleurer pour ça.', "C'est rien.", 'Prends sur toi.', 'Ça va.', 'Passe à autre chose.', "T'inquiète.", "C'était pour rire."];
 
 export function HoldBreath() {
   const { reducedMotion } = useApp();
@@ -104,14 +104,14 @@ export function HoldBreath() {
           {state === 'released' && (
             <motion.div key="rel" initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <p className="serif hold__big">Vous avez lâché.</p>
-              <p>Ce n'est pas une faiblesse. C'est ce qui arrive quand on cesse de tout retenir : ça déborde, puis ça respire.</p>
+              <p>« On peut être touché et continuer à avancer, avoir peur et agir malgré cette peur, pleurer et rester solide. »</p>
               <button className="btn btn--small" onClick={reset}>Recommencer</button>
             </motion.div>
           )}
           {state === 'held' && (
             <motion.div key="held" initial={reducedMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
               <p className="serif hold__big">Vous avez tenu. Neuf secondes.</p>
-              <p>Maintenant, imaginez des années. {P.A05.text.split('.')[0]}.</p>
+              <p>« {P.A05.text.split('.')[0]}. »</p>
               <button className="btn btn--small" onClick={reset}>Recommencer</button>
             </motion.div>
           )}
@@ -187,33 +187,23 @@ export function ProtectSlider() {
 
       <div className="protect__quotes" aria-live="polite">
         {(side === 'numb' ? NUMB : PROTECT).map((q) => <p key={q} className="serif">« {q} »</p>)}
-        <p className="protect__verdict">
-          {side === 'protect' && "La bulle filtre, elle ne coupe pas : les ondes des autres arrivent encore, plus doucement."}
-          {side === 'mid' && "La frontière est fine. Où est-elle, pour vous ?"}
-          {side === 'numb' && "La carapace ne laisse plus rien passer. Ni la douleur des autres, ni la vôtre."}
-        </p>
       </div>
     </div>
   );
 }
 
 /* ═════════════════════════════════════════════════════════════
-   FRISE — deux siècles et demi de regards sur la sensibilité
+   FRISE — les sources citées dans nos deux articles, avec leurs mots
    ═════════════════════════════════════════════════════════════ */
 
 const EVENTS: { ref: string; line: string }[] = [
-  { ref: 'rousseau-julie', line: "« Un fatal présent du ciel qu'une âme sensible. » La sensibilité comme fardeau." },
-  { ref: 'aron-1997', line: 'Elaine et Arthur Aron nomment un trait de tempérament : la sensibilité au traitement sensoriel.' },
-  { ref: 'dejours-1998', line: "Christophe Dejours décrit comment une société finit par tolérer la souffrance des autres." },
-  { ref: 'guo-2013', line: "En IRM, une exposition à des contenus violents atténue la réponse à la douleur d'autrui." },
-  { ref: 'acevedo-2014', line: 'Les émotions des proches activent davantage, chez les personnes sensibles, les zones de l’attention et de l’empathie.' },
-  { ref: 'sensitive-2015', line: 'Un documentaire porte le sujet auprès du grand public.' },
-  { ref: 'gazale-2017', line: "Olivia Gazalé : le mythe de la virilité, une injonction à la maîtrise de soi." },
-  { ref: 'gao-2017', line: 'Une autre étude ne retrouve pas de désensibilisation : la question reste ouverte.' },
-  { ref: 'acevedo-2018', line: 'Une revue relie sensibilité, attention, conscience des émotions et empathie.' },
-  { ref: 'assenheim-2020', line: "« Une réactivité extrême aux stimuli, internes et externes. »" },
-  { ref: 'li-2023', line: "Chez les enfants de 3 à 6 ans, la sensibilité amplifie l'influence de l'environnement." },
-  { ref: 'le1-andre', line: '« Sommes-nous trop sensibles ? » La question fait la une.' },
+  { ref: 'dejours-1998', line: "« Une forme de tolérance croissante face à la souffrance et à l'injustice. »" },
+  { ref: 'guo-2013', line: "« Une exposition à des contenus violents peut diminuer certaines réactions empathiques face à la douleur d'autrui. »" },
+  { ref: 'acevedo-2014', line: "« Une activité plus importante dans certaines régions cérébrales impliquées dans l'attention, la conscience et le traitement des émotions. »" },
+  { ref: 'gazale-2017', line: '« Cet idéal peut devenir une contrainte. »' },
+  { ref: 'acevedo-2018', line: "« Des liens entre cette sensibilité, l'attention, la conscience des émotions et certains processus liés à l'empathie. »" },
+  { ref: 'assenheim-2020', line: '« Une réactivité extrême aux stimuli. »' },
+  { ref: 'li-2023', line: '« Davantage influencés par leur environnement dans le développement de comportements prosociaux. »' },
 ];
 
 export function Timeline() {
@@ -252,7 +242,7 @@ export function Timeline() {
     <div className="timeline">
       <div className="interactive-head">
         <span className="kicker">Frise</span>
-        <h3 className="serif">Deux siècles et demi de sensibilité</h3>
+        <h3 className="serif">Les sources de nos articles, de 1998 à 2023</h3>
         <p>Faites glisser la frise, ou utilisez les flèches. Chaque date ouvre sa fiche.</p>
       </div>
       <div className="timeline__years" aria-hidden="true">

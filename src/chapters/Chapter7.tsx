@@ -1,5 +1,5 @@
 import { ChapterFrame, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, Figure, MediaBlock, Reveal, ScrollText } from '../components/editorial';
+import { BigQuote, Para, Figure, Reveal, ScrollText } from '../components/editorial';
 import { SurfaceRelease } from '../interactives/Mood';
 import { P } from '../data/passages';
 
@@ -16,7 +16,7 @@ export default function Chapter7() {
         <Para id="A34" />
       </Block>
 
-      <Figure art="impression" variant="full" caption="La lumière revient à la surface de l'eau. Une impression — littéralement, ce qui nous a touchés." />
+      <Figure art="impression" variant="full" />
 
       <Block className="measure-center">
         <Para id="A35" variant="large" />
@@ -35,10 +35,6 @@ export default function Chapter7() {
 
       <section className="wrap interactive-wrap">
         <SurfaceRelease />
-      </section>
-
-      <section className="wrap">
-        <MediaBlock id="podcast-equipe" />
       </section>
     </ChapterFrame>
   );

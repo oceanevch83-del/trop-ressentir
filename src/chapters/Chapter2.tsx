@@ -14,7 +14,7 @@ export default function Chapter2() {
         <Para id="A10" />
       </Block>
 
-      <Figure art="vague" variant="inset" caption="La surface agitée : les barques dans la vague, et au loin une montagne immobile." />
+      <Figure art="trombe" variant="inset" />
 
       <section className="wrap interactive-wrap">
         <IndifferenceScroll />
@@ -35,16 +35,9 @@ export default function Chapter2() {
           <Para id="A13" />
           <Para id="A14" variant="large" />
         </Split>
-        <Split reverse aside={<SciBox refId="gao-2017" label="Pour nuancer" />}>
-          <Reveal className="research-note">
-            <p>
-              Les mécanismes de désensibilisation restent débattus. Dans l'étude de 2013, une courte exposition à des contenus violents réduit l'activation de régions associées à l'empathie pour la douleur. Une autre étude, en 2017, ne retrouve pas cet effet chez des joueurs exposés de longue date à des jeux vidéo violents. La question ne se résume donc pas à l'idée que « voir de la violence rend insensible ».
-            </p>
-          </Reveal>
-        </Split>
       </section>
 
-      <Figure art="whistler" variant="full" caption="La ville dans la brume, une barque seule sur l'eau. Ce que l'on perçoit à peine — et qui pourtant compte." />
+      <Figure art="mediterranee" variant="full" />
 
       {/* Un monde qui ne ressent plus */}
       <section className="wrap">

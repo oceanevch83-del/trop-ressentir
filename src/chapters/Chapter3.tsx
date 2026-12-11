@@ -1,6 +1,6 @@
 import { Ear, Heart, HeartHandshake, Brain } from 'lucide-react';
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { Para, Figure, SciBox, MediaBlock, Reveal, RefLink, FlipCard, SplitWords, ScrollText } from '../components/editorial';
+import { Para, Figure, SciBox, MediaBlock, Reveal, RefLink, FlipCard, SplitWords } from '../components/editorial';
 import UnderSurface from '../interactives/UnderSurface';
 import { P } from '../data/passages';
 
@@ -33,7 +33,6 @@ export default function Chapter3() {
         </Reveal>
         <Block className="measure-center no-wrap">
           <Para id="B04" variant="large" />
-          <Reveal><p className="muted">Un trait de tempérament, décrit par la recherche — pas une maladie. <RefLink id="aron-1997">Les travaux d'Elaine et Arthur Aron</RefLink></p></Reveal>
           <Para id="B05" />
         </Block>
       </section>
@@ -63,7 +62,7 @@ export default function Chapter3() {
       {/* La sirène */}
       <section className="siren" aria-label="La sirène des pompiers">
         <div className="wrap siren__inner">
-          <Split aside={<Figure art="cri" variant="portrait" caption="Munch écrivait avoir senti « un cri infini traverser la nature ». Une perception qui déborde." />}>
+          <Split aside={<Figure art="peur" variant="inset" />}>
             <Reveal><p className="kicker section-kicker">L'expérience de la sirène</p></Reveal>
             <Para id="B10" variant="large" />
             <Reveal><p className="siren__then serif">Puis vient la pensée : si les secours passent, c'est qu'il se passe quelque chose de grave.</p></Reveal>
@@ -83,7 +82,7 @@ export default function Chapter3() {
         <UnderSurface />
       </section>
 
-      <Figure art="redon" variant="full" caption="Fermer les yeux ne coupe rien : tout continue d'arriver, de l'intérieur." />
+      <Figure art="redon" variant="full" />
 
       {/* SPS */}
       <section className="wrap">
@@ -93,27 +92,18 @@ export default function Chapter3() {
           <Para id="A18" />
           <Para id="A19" />
         </Split>
-        <Split reverse aside={<SciBox refId="aron-1997" label="Aux origines du concept" />}>
+        <Block className="measure-center no-wrap">
           <Reveal className="lexicon">
             <span className="kicker">Lexique</span>
             <p>{P.B21.text}</p>
-            <dl>
-              <dt>Hyperesthésie</dt><dd>sensibilité exagérée aux stimulations des sens.</dd>
-              <dt>Transnosographique</dt><dd>qui se retrouve dans plusieurs catégories de diagnostic, sans en définir une à elle seule.</dd>
-            </dl>
           </Reveal>
-        </Split>
+        </Block>
       </section>
-
-      <ScrollText kicker="Remarquer" text="Le ton d'une voix. Un regard qui se détourne. Un silence qui dure une seconde de trop. Ce que d'autres ne voient pas, certains ne peuvent pas ne pas le voir." art="atkins" tall={2.2} />
 
       <section className="wrap">
         <Reveal><p className="kicker section-kicker">Écouter, regarder</p></Reveal>
         <div className="media-row">
-          <MediaBlock id="rts-ressentir" />
-          <MediaBlock id="tedx-michelon" compact />
-        </div>
-        <div className="media-row media-row--single">
+          <MediaBlock id="tedx-michelon" />
           <MediaBlock id="clobert-cerveau" compact />
         </div>
       </section>

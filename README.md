@@ -38,7 +38,7 @@ npm run preview
 | 200 m — Zone crépusculaire | 3. Plonger dans l'hypersensibilité | Quatre cartes des dimensions ; Sous la surface, avec battements de cœur (ni test, ni diagnostic) |
 | 1 000 m — Les courants | 4. Ressentir les autres | Les ondes de l'empathie |
 | 2 500 m — Zone abyssale | 5. De l'émotion à l'action | Percevoir → Ressentir → Comprendre → Agir, avec une émotion qui avance seule |
-| 4 000 m — Le fond calme | 6. Un monde qui nous pousse à nous endurcir | Frise à faire glisser ; curseur « se protéger ↔ devenir indifférent » ; portraits |
+| 4 000 m — Le fond calme | 6. Un monde qui nous pousse à nous endurcir | Frise des sources de nos articles (1998-2023) ; curseur « se protéger ↔ devenir indifférent » ; portraits |
 | La remontée | 7. Remonter à la surface (épilogue) | Et maintenant ? Laisser un mot qui remonte comme une bulle |
 
 Outils permanents (barre du haut) : carte de l'océan intérieur, bibliothèque, son, réglages (animations réduites, taille du texte, volume). Jauge de profondeur sur le côté, navigation précédent/suivant en fin de chapitre.
@@ -72,4 +72,6 @@ Navigation clavier complète (lien d'évitement, focus visible, fenêtres modale
 
 ## Crédits
 
-Textes : Amandine Habay & Océane Viola–Chotteau. Œuvres du domaine public : Friedrich, Hokusai, Munch, Monet (Wikimedia Commons) ; Le Gray, Hammershøi, Rodin, Redon, Anna Atkins, Courbet, Whistler (The Metropolitan Museum of Art, Open Access CC0). Vidéos : intégrées depuis YouTube (mode sans cookies), crédits dans chaque fiche. Stack : React, TypeScript, Vite, Motion, Lucide.
+Textes : Amandine Habay & Océane Viola–Chotteau. Œuvres du domaine public, toutes d'artistes français : Monet (Wikimedia Commons) ; Le Gray, Rodin, Redon, Courbet, Carrière (The Metropolitan Museum of Art, Open Access CC0). Vidéos et audio : uniquement des sources françaises (France Télévisions, France 24, France Inter, ARTE, Cairn, TEDx Toulouse, Cerveau & Psycho…), intégrées depuis YouTube en mode sans cookies.
+
+**Contenu** : tous les textes, citations et versos de cartes viennent de nos deux articles. Les références de la bibliothèque sont uniquement celles citées dans les articles. Tous les liens ont été vérifiés le 11/12/2026. Stack : React, TypeScript, Vite, Motion, Lucide.

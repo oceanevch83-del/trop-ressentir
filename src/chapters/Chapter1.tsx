@@ -17,7 +17,7 @@ export default function Chapter1() {
 
       <section className="scene wrap" aria-label="L'apprentissage de l'endurcissement">
         <Split
-          aside={<Figure art="main" variant="portrait" caption="Une main qui se ferme sur ce qu'elle ressent. S'endurcir, c'est d'abord serrer." />}
+          aside={<Figure art="main" variant="portrait" />}
         >
           <Reveal className="scene__echo serif" aria-hidden="true">
             <span>« Allez,</span>
@@ -37,7 +37,7 @@ export default function Chapter1() {
         <HoldBreath />
       </section>
 
-      <Figure art="voyageur" variant="full" caption="Tenir debout, ne rien laisser paraître : l'image romantique d'une force qui tourne le dos. On ne voit pas son visage." />
+      <Figure art="brick" variant="full" />
 
       {/* Le mythe de la virilité */}
       <section className="wrap">
@@ -65,7 +65,7 @@ export default function Chapter1() {
 
       <Marquee tone="deep" words={['cacher sa peur', 'ravaler', 'tenir', 'encaisser', 'ne rien montrer', 'serrer les dents', 'continuer']} />
 
-      <ScrollText kicker="Notre rapport collectif à la vulnérabilité" text={P.A08.text} art="hammershoi" />
+      <ScrollText kicker="Notre rapport collectif à la vulnérabilité" text={P.A08.text} art="couture" />
     </ChapterFrame>
   );
 }

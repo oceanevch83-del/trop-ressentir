@@ -25,7 +25,7 @@ export const MEDIA: MediaItem[] = [
     id: 'gazale-lgl', kind: 'video', youtubeId: 'j2t43tpOGJs', chapter: 1, duration: '14 min',
     title: 'Olivia Gazalé met en avant « Le mythe de la virilité »',
     author: 'La Grande Librairie — France Télévisions', source: 'YouTube', url: yt('j2t43tpOGJs'),
-    context: "Alternative vérifiée à la source France Culture citée dans l'article (non localisée) : la philosophe présente elle-même son livre sur le plateau de La Grande Librairie.",
+    context: "La philosophe présente elle-même son livre sur le plateau de La Grande Librairie (France 5).",
     verified: V,
   },
   {
@@ -73,32 +73,10 @@ export const MEDIA: MediaItem[] = [
     verified: V,
   },
   {
-    id: 'rts-ressentir', kind: 'video', youtubeId: 'yu-WkDy07sk', chapter: 3, duration: '32 min',
-    title: "Tout ressentir, tout le temps : la réalité de l'hypersensibilité",
-    author: 'RTS — Radio Télévision Suisse', source: 'YouTube', url: yt('yu-WkDy07sk'),
-    context: "Reportage de la télévision publique suisse : des témoignages réels qui font écho à l'expérience de la sirène.",
-    verified: V,
-  },
-  {
     id: 'clobert-cerveau', kind: 'video', youtubeId: '69IASM1kn3c', chapter: 3, duration: '1 h 09',
     title: "L'hypersensibilité : qu'en dit la science ? — Conférence avec Nathalie Clobert",
     author: 'Cerveau & Psycho', source: 'YouTube', url: yt('69IASM1kn3c'),
     context: "Pour aller plus loin : état des connaissances scientifiques, avec les nuances nécessaires.",
-    verified: V,
-  },
-  // Chapitre 4
-  {
-    id: 'sensitive-brain', kind: 'video', youtubeId: 'qep36Vy_0pE', chapter: 4, duration: '2 min',
-    title: 'HSP brain studies — extrait de « Sensitive: The Untold Story »',
-    author: 'Sensitive Movie', source: 'YouTube', url: yt('qep36Vy_0pE'),
-    context: 'Extrait du documentaire de 2015 consacré aux études cérébrales sur les personnes très sensibles (en anglais).',
-    verified: V,
-  },
-  {
-    id: 'acevedo-additude', kind: 'video', youtubeId: 'IkVwSs9z6I4', chapter: 4, duration: '1 min',
-    title: 'Sensory Processing Sensitivity in Neurodivergent People (with Bianca Acevedo, Ph.D.)',
-    author: 'ADDitude Magazine', source: 'YouTube', url: yt('IkVwSs9z6I4'),
-    context: "Bianca Acevedo, autrice des travaux cités dans l'article, en personne (en anglais).",
     verified: V,
   },
   // Chapitre 6
@@ -129,13 +107,6 @@ export const MEDIA: MediaItem[] = [
     author: 'La psy buissonnière, par Cécile Guéret', source: 'YouTube (audio)', url: yt('KTk2fT19xNQ'),
     context: "Émission radio (format podcast) : se protéger sans se couper de ce que l'on ressent.",
     verified: V + ' Diffusion d\'une émission de France Inter par la chaîne de son animatrice.',
-  },
-  // Chapitre 7 — emplacement prévu
-  {
-    id: 'podcast-equipe', kind: 'placeholder', chapter: 7,
-    title: "Podcast de l'équipe — enregistré pendant le TD du 11 décembre",
-    author: 'Amandine Habay & Océane Viola–Chotteau', source: 'À venir',
-    context: "Le carnet de bord prévoit un podcast enregistré le 11 décembre. Cet emplacement est prêt à l'accueillir (fichier audio + transcription). Aucun contenu n'a été inventé.",
   },
 ];
 

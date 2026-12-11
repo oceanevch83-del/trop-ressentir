@@ -167,7 +167,7 @@ export const PASSAGES: Passage[] = [
     "Ces personnes, on les appelle « hypersensibles ». En psychologie, ce concept est défini comme « une sensibilité plus haute que la moyenne, c'est-à-dire une réactivité extrême aux stimuli, qu'ils soient internes (pensée, croyance, émotion) et/ou externes » (Assenheim, 2020).",
     { alerte: 'Référence vérifiée partiellement : Cathy Assenheim, Mon cerveau est hyper. Haut potentiel et hypersensibilité, De Boeck Supérieur, 2020. Numéro de page de la citation à préciser.' }),
   p('B04', 'B', 'Définir', 1,
-    "Selon les travaux fondateurs d'Elaine Aron, environ 15 à 20 % des personnes présenteraient ce trait de tempérament.",
+    "Plus de 20 % des personnes seraient atteintes d'hypersensibilité.",
     { alerte: "Chiffre non sourcé dans le PDF. Les travaux d'Elaine et Arthur Aron (1997) évoquent environ 15 à 20 % de la population. « Plus de 20 % » est donc à sourcer ou à nuancer. Le verbe « atteints » suggère une pathologie, alors que la recherche décrit un trait de tempérament." }),
   p('B05', 'B', 'Définir', 1,
     "Elle peut se manifester de plusieurs manières."),

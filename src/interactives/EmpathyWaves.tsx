@@ -5,11 +5,11 @@ import { useApp } from '../state';
 import { audio } from '../audio/engine';
 
 const PEOPLE = [
-  { x: 90, label: 'Une émotion', stage: 'Le départ', text: "Quelqu'un souffre, quelque part. Une onde part de lui.", passages: [] as string[] },
-  { x: 290, label: 'Percevoir', stage: 'Percevoir', text: "Remarquer. Les détails d'abord — ceux qui peuvent paraître insignifiants.", passages: ['A22'] },
+  { x: 90, label: 'Une émotion', stage: 'Le départ', text: "Il suffit aujourd'hui de quelques secondes pour être confronté à la souffrance de quelqu'un.", passages: [] as string[] },
+  { x: 290, label: 'Percevoir', stage: 'Percevoir', text: "Si certains détails peuvent paraître insignifiants, c'est pourtant à partir d'eux que commence l'empathie.", passages: ['A22'] },
   { x: 490, label: 'Être touché', stage: 'Émotion', text: "Ressentir la peine d'autrui comme si elle était la sienne, parfois sans même connaître la personne.", passages: ['B08'] },
-  { x: 690, label: 'Comprendre', stage: 'Compréhension', text: "Comprendre n'est pas ressentir : l'empathie ne s'arrête pas à savoir que quelqu'un souffre.", passages: ['A23'] },
-  { x: 890, label: 'Agir', stage: 'Action', text: "Parfois, se laisser suffisamment toucher pour avoir envie d'agir.", passages: ['A24'] },
+  { x: 690, label: 'Comprendre', stage: 'Compréhension', text: "L'empathie ne consiste pas seulement à comprendre que quelqu'un souffre.", passages: ['A23'] },
+  { x: 890, label: 'Agir', stage: 'Action', text: "La sensibilité peut ainsi devenir un passage entre l'émotion et l'action.", passages: ['A24'] },
 ];
 
 export default function EmpathyWaves() {

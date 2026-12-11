@@ -1,5 +1,5 @@
 import { ChapterFrame, Split, Block } from '../components/ChapterFrame';
-import { BigQuote, Para, SciBox, MediaBlock, Reveal, ScrollText } from '../components/editorial';
+import { BigQuote, Para, SciBox, Reveal, ScrollText } from '../components/editorial';
 import EmpathyWaves from '../interactives/EmpathyWaves';
 import { P } from '../data/passages';
 
@@ -39,14 +39,6 @@ export default function Chapter4() {
       <ScrollText kicker="Se laisser toucher" text={P.A23.text} />
 
       <Block className="measure-center"><Para id="B08" variant="large" /></Block>
-
-      <section className="wrap">
-        <Reveal><p className="kicker section-kicker">Les chercheuses, à l'écran</p></Reveal>
-        <div className="media-row">
-          <MediaBlock id="sensitive-brain" />
-          <MediaBlock id="acevedo-additude" compact />
-        </div>
-      </section>
     </ChapterFrame>
   );
 }

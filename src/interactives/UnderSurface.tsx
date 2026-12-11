@@ -12,19 +12,19 @@ interface Zone {
 
 const ZONES: Zone[] = [
   { key: 'sons', label: 'Les sons', icon: Ear, x: 18, y: 22, title: 'Les sons',
-    text: "Une sirène sous la fenêtre, en plein cours. Pour la plupart, un bruit de ville ; pour une personne hypersensible, un son qui devient strident, puis une pensée qui ne s'arrête plus.",
+    text: "Une sirène de pompiers qui retentit sous la fenêtre, en plein cours. Le bruit n'est plus seulement un bruit, c'est une information qu'elle ressent.",
     passages: ['B10', 'B11', 'B12'] },
   { key: 'lumiere', label: 'La lumière', icon: Sun, x: 80, y: 18, title: 'La lumière et les sens',
-    text: "La dimension sensorielle : la lumière trop vive, les bruits, les odeurs. Les chercheurs parlent de sensibilité au traitement sensoriel.",
+    text: "Elle peut être sensorielle : la lumière trop vive, les bruits, les odeurs, les bruits irritants.",
     passages: ['B06', 'A18'] },
   { key: 'emotions', label: 'Les émotions', icon: HeartPulse, x: 86, y: 62, title: 'Les émotions',
-    text: "La dimension émotionnelle : une remarque, un regard, une tension dans une pièce. Des stimuli internes aussi : pensées, croyances, émotions.",
+    text: "Elle peut être émotionnelle : une remarque, un regard, une tension dans une pièce.",
     passages: ['B07', 'B03'] },
   { key: 'social', label: 'Les interactions', icon: Users, x: 60, y: 88, title: 'Les interactions sociales',
     text: "Le ton de la voix, le regard, le silence qui a suivi : tout est analysé, repassé dans la tête, ressenti encore et encore.",
     passages: ['B01', 'B02'] },
   { key: 'details', label: 'Les détails', icon: ScanEye, x: 10, y: 70, title: "Les détails de l'environnement",
-    text: "Tout observer, tout analyser, voir les détails et les sous-entendus que d'autres ne remarquent pas.",
+    text: "Elle peut être cognitive : tout observer, tout analyser, voir les détails et les sous-entendus que d'autres ne remarquent pas.",
     passages: ['B09', 'A22'] },
 ];
 

@@ -28,11 +28,7 @@ export default function Prologue() {
         <MoodTide />
       </section>
 
-      <Figure
-        art="legray"
-        variant="full"
-        caption="Une vague photographiée en 1857, à l'instant où elle se brise. Ce qui nous traverse ne dure parfois qu'une seconde."
-      />
+      <Figure art="legray" variant="full" />
 
       <Marquee words={['peur', 'tendresse', 'colère', 'honte', 'joie', 'fatigue', 'tristesse', 'émerveillement', 'inquiétude', 'douceur']} />
 

@@ -105,11 +105,6 @@ export default function EmotionToAction() {
             {step.passages.map((id) => (
               <p key={id}>{P[id].text}</p>
             ))}
-            {step.key === 'agir' && (
-              <p className="flow__nuance">
-                À noter : selon le résumé de l'étude, les enfants très sensibles sont surtout plus réceptifs à l'influence d'une parentalité négative et de retours négatifs observés. Être « davantage influencé par son environnement » vaut donc dans les deux sens.
-              </p>
-            )}
           </div>
           <div className="flow__aside">
             {step.key === 'agir' ? (

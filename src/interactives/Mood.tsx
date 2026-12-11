@@ -128,8 +128,8 @@ export function SurfaceRelease() {
         {after && start && (
           <p className="surface__diff" aria-live="polite">
             {after.id === start.id
-              ? "La même eau qu'au départ. Ce que l'on ressent n'a pas besoin de changer pour compter."
-              : `De ${start.line} à ${after.line}. Ce qui bouge en nous, c'est déjà ressentir.`}
+              ? "La même eau qu'au départ."
+              : `De ${start.line} à ${after.line}.`}
           </p>
         )}
       </div>

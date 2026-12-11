@@ -1,67 +1,38 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { P } from '../data/passages';
 import { FlipCard } from '../components/editorial';
 import { useApp } from '../state';
 import { audio } from '../audio/engine';
 
 /**
  * Les mots qui restent — huit cartes.
- * Recto : ce que l'on entend. Verso : ce que la phrase fait à l'intérieur, et ce qu'en dit le récit.
+ * Recto : ce que l'on entend. Verso : uniquement des extraits de nos deux articles.
  */
 interface Word {
   w: string;
+  /** Extrait court (article) */
   felt: string;
-  intro: string;
+  /** Phrase de contexte (article) */
   quote: string;
 }
 
-const cut = (id: string, n = 190) => {
-  const t = P[id]?.text ?? '';
-  return t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t;
-};
-
 const WORDS: Word[] = [
-  {
-    w: 'Sois fort.', felt: 'Ravaler ses larmes',
-    intro: "On l'adresse à l'enfant tombé dans la cour, le genou blessé, les yeux qui se remplissent de larmes.",
-    quote: cut('A04'),
-  },
-  {
-    w: 'Prends sur toi.', felt: 'Tout garder pour soi',
-    intro: "Une injonction qui ne concerne pas que les hommes : maîtriser, continuer malgré tout.",
-    quote: cut('A05'),
-  },
-  {
-    w: 'Il faut pas pleurer pour ça.', felt: 'Avoir honte de ressentir',
-    intro: "La force devient « celui qui ne pleure pas, qui encaisse et ne demande rien ».",
-    quote: cut('A33'),
-  },
-  {
-    w: "C'est rien.", felt: 'Douter de sa propre douleur',
-    intro: "Minimiser ce qui fait mal : l'un des tout premiers gestes appris.",
-    quote: cut('A03'),
-  },
-  {
-    w: 'Ça va.', felt: 'Sourire par-dessus',
-    intro: "Deux mots que l'on prononce alors que tout en nous dit le contraire.",
-    quote: cut('A02'),
-  },
-  {
-    w: "T'inquiète, c'était juste une blague.", felt: 'Rejouer la scène pendant des heures',
-    intro: "Oubliée en quelques secondes par celui qui la dit. Elle résonne longtemps chez l'autre.",
-    quote: cut('B02'),
-  },
-  {
-    w: 'Passe à autre chose.', felt: "Ne plus s'autoriser à s'arrêter",
-    intro: "Être performant, gérer ses émotions, avancer.",
-    quote: cut('A28'),
-  },
-  {
-    w: "C'était pour rire.", felt: 'Se sentir seul·e à avoir mal',
-    intro: "Des mots devenus banals, qui accompagnent parfois la violence elle-même.",
-    quote: cut('B13'),
-  },
+  { w: 'Sois fort.', felt: 'Alors, il ravale ses larmes et se relève.',
+    quote: "Cette scène, qui paraît pourtant banale, raconte le début d'un apprentissage : celui de l'endurcissement." },
+  { w: 'Prends sur toi.', felt: 'On apprend à ne pas montrer sa peur, à cacher sa tristesse.',
+    quote: 'Ces injonctions ne concernent pas uniquement les hommes.' },
+  { w: 'Il faut pas pleurer pour ça.', felt: 'Celui qui ne pleure pas, qui encaisse et ne demande rien.',
+    quote: "Mais il existe une autre forme de force : reconnaître ce qui nous atteint, accepter sa vulnérabilité et rester attentif à celle des autres." },
+  { w: "C'est rien.", felt: 'Minimiser ce qui nous fait mal.',
+    quote: "Il a mal, et pourtant quelqu'un lui dit « Allez, sois fort, c'est rien »." },
+  { w: 'Ça va.', felt: 'Alors que tout en nous dit le contraire.',
+    quote: "Pour ne pas déranger, ou simplement parce qu'on a appris qu'il fallait continuer même quand quelque chose en nous voulait s'arrêter." },
+  { w: "T'inquiète, c'était juste une blague.", felt: 'Elle peut résonner pendant des heures.',
+    quote: 'Le ton de la voix, le regard, le silence qui a suivi : tout est analysé, repassé dans la tête, ressenti encore et encore.' },
+  { w: 'Passe à autre chose.', felt: 'La capacité à continuer malgré tout.',
+    quote: 'Mais être sensible ne signifie pas être incapable de faire face.' },
+  { w: "C'était pour rire.", felt: "Faire comme si de rien n'était et passer outre.",
+    quote: "Elle souffre de la violence qu'elle voit, mais aussi de ne pas pouvoir exprimer ce qu'elle ressent." },
 ];
 
 export default function WordsThatStay() {
@@ -106,9 +77,8 @@ export default function WordsThatStay() {
             back={
               <>
                 <span className="words__ear kicker">Ce que ça fait</span>
-                <span className="words__felt serif">{w.felt}</span>
-                <span className="words__intro">{w.intro}</span>
-                <span className="words__quote">« {w.quote} »</span>
+                <span className="words__felt serif">«&nbsp;{w.felt}&nbsp;»</span>
+                <span className="words__quote">{w.quote}</span>
               </>
             }
           />
@@ -124,8 +94,7 @@ export default function WordsThatStay() {
             transition={{ duration: 1.4 }}
             role="status"
           >
-            <p className="serif">Ces phrases ne disparaissent pas.</p>
-            <p className="serif words__end-strong">Elles s'enfoncent.</p>
+            <p className="serif">Avec le temps, on apprend à ne pas montrer sa peur, à cacher sa tristesse et à minimiser ce qui nous fait mal.</p>
           </motion.div>
         )}
       </AnimatePresence>
